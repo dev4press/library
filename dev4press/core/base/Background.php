@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v56\Core\Base\Background
- * Version: v5.6
+ * Name:    Dev4Press\v57\Core\Base\Background
+ * Version: v5.7
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,10 +25,10 @@
  *  along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v56\Core\Base;
+namespace Dev4Press\v57\Core\Base;
 
-use Dev4Press\v56\Core\Helpers\IP;
-use Dev4Press\v56\Core\Quick\Num;
+use Dev4Press\v57\Core\Helpers\IP;
+use Dev4Press\v57\Core\Quick\Num;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

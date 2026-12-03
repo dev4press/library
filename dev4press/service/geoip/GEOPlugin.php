@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v56\Services\GEOIP\GEOPlugin
- * Version: v5.6
+ * Name:    Dev4Press\v57\Services\GEOIP\GEOPlugin
+ * Version: v5.7
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v56\Service\GEOIP;
+namespace Dev4Press\v57\Service\GEOIP;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

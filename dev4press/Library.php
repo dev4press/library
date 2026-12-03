@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v56\Library
- * Version: v5.6
+ * Name:    Dev4Press\v57\Library
+ * Version: v5.7
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,19 +25,19 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v56;
+namespace Dev4Press\v57;
 
 use Composer\CaBundle\CaBundle;
-use Dev4Press\v56\Core\DateTime;
+use Dev4Press\v57\Core\DateTime;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 final class Library {
-	private string $_version = '5.6.6';
-	private string $_code = 'v56';
-	private string $_build = '5660';
+	private string $_version = '5.7.0';
+	private string $_code = 'v57';
+	private string $_build = '5700';
 	private string $_php_version;
 	private int $_php_code;
 	private string $_library_url;

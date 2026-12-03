@@ -1,6 +1,6 @@
 <?php
 
-use Dev4Press\v56\API\Store;
+use Dev4Press\v57\API\Store;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

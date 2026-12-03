@@ -1,6 +1,6 @@
 <?php
 
-namespace Dev4Press\v56\Core\UI\Admin;
+namespace Dev4Press\v57\Core\UI\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

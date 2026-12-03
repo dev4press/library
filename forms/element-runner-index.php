@@ -1,7 +1,7 @@
 <?php
 
-use Dev4Press\v56\Library;
-use function Dev4Press\v56\Functions\panel;
+use Dev4Press\v57\Library;
+use function Dev4Press\v57\Functions\panel;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

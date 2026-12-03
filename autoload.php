@@ -1,7 +1,7 @@
 <?php
 /**
  * Name:    Dev4Press Core Autoloader
- * Version: v5.6
+ * Version: v5.7
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,13 +25,13 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-if ( ! function_exists( 'dev4press_core_library_autoloader_v56' ) ) {
-	function dev4press_core_library_autoloader_v56( $class ) : void {
-		$path = DEV4PRESS_V56_PATH;
-		$base = 'Dev4Press\\v56\\';
+if ( ! function_exists( 'dev4press_core_library_autoloader_v57' ) ) {
+	function dev4press_core_library_autoloader_v57( $class ) : void {
+		$path = DEV4PRESS_V57_PATH;
+		$base = 'Dev4Press\\v57\\';
 
-		dev4press_v56_autoload_for_plugin( $class, $base, $path, 'dev4press/' );
+		dev4press_v57_autoload_for_plugin( $class, $base, $path, 'dev4press/' );
 	}
 
-	spl_autoload_register( 'dev4press_core_library_autoloader_v56' );
+	spl_autoload_register( 'dev4press_core_library_autoloader_v57' );
 }

@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v56\Core\UI\Enqueue
- * Version: v5.6
+ * Name:    Dev4Press\v57\Core\UI\Enqueue
+ * Version: v5.7
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,11 +25,11 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v56\Core\UI;
+namespace Dev4Press\v57\Core\UI;
 
-use Dev4Press\v56\Core\Shared\Resources;
-use Dev4Press\v56\Library;
-use Dev4Press\v56\WordPress;
+use Dev4Press\v57\Core\Shared\Resources;
+use Dev4Press\v57\Library;
+use Dev4Press\v57\WordPress;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Enqueue {
 	private string $_version;
-	private string $_enqueue_prefix = 'd4plib-v56-';
+	private string $_enqueue_prefix = 'd4plib-v57-';
 	private string $_library;
 	private string $_url;
 	private bool $_debug = false;
@@ -52,11 +52,11 @@ final class Enqueue {
 		'css' => array(),
 	);
 
-	/** @var \Dev4Press\v56\Core\Admin\Plugin|\Dev4Press\v56\Core\Admin\Menu\Plugin|\Dev4Press\v56\Core\Admin\Submenu\Plugin */
+	/** @var \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|\Dev4Press\v57\Core\Admin\Submenu\Plugin */
 	private $_admin;
 
 	/**
-	 * @param $admin \Dev4Press\v56\Core\Admin\Plugin|\Dev4Press\v56\Core\Admin\Menu\Plugin|\Dev4Press\v56\Core\Admin\Submenu\Plugin
+	 * @param $admin \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|\Dev4Press\v57\Core\Admin\Submenu\Plugin
 	 */
 	public function __construct( $admin ) {
 		$this->_libraries['js']  = Resources::i()->ui_js() + Resources::i()->shared_js();
@@ -71,7 +71,7 @@ final class Enqueue {
 	}
 
 	/**
-	 * @param $admin \Dev4Press\v56\Core\Admin\Plugin|\Dev4Press\v56\Core\Admin\Menu\Plugin|\Dev4Press\v56\Core\Admin\Submenu\Plugin
+	 * @param $admin \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|\Dev4Press\v57\Core\Admin\Submenu\Plugin
 	 *
 	 * @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0.
 	 */

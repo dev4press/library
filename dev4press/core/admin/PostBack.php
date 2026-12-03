@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v56\Core\Admin\PostBack
- * Version: v5.6
+ * Name:    Dev4Press\v57\Core\Admin\PostBack
+ * Version: v5.7
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v56\Core\Admin;
+namespace Dev4Press\v57\Core\Admin;
 
-use Dev4Press\v56\Core\Options\Process;
-use Dev4Press\v56\Core\Quick\Sanitize;
+use Dev4Press\v57\Core\Options\Process;
+use Dev4Press\v57\Core\Quick\Sanitize;
 use JetBrains\PhpStorm\NoReturn;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -48,7 +48,7 @@ abstract class PostBack {
 		}
 	}
 
-	/** @return \Dev4Press\v56\Core\Admin\Plugin|\Dev4Press\v56\Core\Admin\Menu\Plugin|\Dev4Press\v56\Core\Admin\Submenu\Plugin */
+	/** @return \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|\Dev4Press\v57\Core\Admin\Submenu\Plugin */
 	public function a() {
 		return $this->admin;
 	}

@@ -7,7 +7,7 @@
 
 ## Versioned Namespace Convention
 - The library uses versioned namespaces tied to the library major/minor version.
-- Each release line uses a namespace like `Dev4Press\v56`, `Dev4Press\v55`, `Dev4Press\v54`, and so on.
+- Each release line uses a namespace like `Dev4Press\v57`, `Dev4Press\v56`, `Dev4Press\v55`, and so on.
 - The library uses namespacing for most functions and all classes.
 - Keep namespaced code consistent with the existing library structure.
 - Do not introduce new global functions or global classes unless there is a very specific compatibility reason.

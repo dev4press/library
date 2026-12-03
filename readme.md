@@ -1,9 +1,9 @@
 # Dev4Press Library
 ## About
 
-* Version: v5.6.6
-* Build:   5660
-* Release: 2026.12.29.
+* Version: v5.7
+* Build:   5700
+* Release: In development
 * Author:  Milan Petrovic
 * Email:   support@dev4press.com
 * Website: https://www.dev4press.com/
@@ -13,7 +13,7 @@
 
 ### Server
 
-* PHP: 8.0 or newer
+* PHP: 8.1 or newer
 * mySQL: 5.1 or newer
 
 ### WordPress

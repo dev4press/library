@@ -1,8 +1,8 @@
 <?php
 
-namespace Dev4Press\v56\Core\UI\Admin;
+namespace Dev4Press\v57\Core\UI\Admin;
 
-use Dev4Press\v56\Core\Quick\KSES;
+use Dev4Press\v57\Core\Quick\KSES;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
