@@ -108,14 +108,11 @@ class Query {
 			$args = array_filter( $args );
 			$url  = add_query_arg( $args, $this->_api_url );
 
-			$raw = wp_remote_get( $url );
+			$response = $this->_search_response( $url );
 
-			if ( is_wp_error( $raw ) ) {
-				return $raw;
+			if ( is_wp_error( $response ) ) {
+				return $response;
 			}
-
-			$body     = wp_remote_retrieve_body( $raw );
-			$response = json_decode( $body );
 
 			$out = array(
 				'total'   => $response->totalHits,
@@ -185,14 +182,11 @@ class Query {
 			$args = array_filter( $args );
 			$url  = add_query_arg( $args, $this->_api_url . 'videos/' );
 
-			$raw = wp_remote_get( $url );
+			$response = $this->_search_response( $url );
 
-			if ( is_wp_error( $raw ) ) {
-				return $raw;
+			if ( is_wp_error( $response ) ) {
+				return $response;
 			}
-
-			$body     = wp_remote_retrieve_body( $raw );
-			$response = json_decode( $body );
 
 			$out = array(
 				'total'   => $response->totalHits,
@@ -209,11 +203,40 @@ class Query {
 		return $this->_cache[ $key ];
 	}
 
-	private function _format_image( $response ) {
+	private function _search_response( $url ) {
+		$raw = wp_remote_get( $url );
+
+		if ( is_wp_error( $raw ) ) {
+			return $raw;
+		}
+
+		$status = (int) wp_remote_retrieve_response_code( $raw );
+
+		if ( 200 !== $status ) {
+			return new WP_Error(
+				'pixabay_http_error',
+				sprintf(
+					/* translators: %d: HTTP status code. */
+					__( 'Pixabay search returned HTTP status %d.', 'd4plib' ),
+					$status
+				)
+			);
+		}
+
+		$response = json_decode( wp_remote_retrieve_body( $raw ) );
+
+		if ( ! is_int( $response->totalHits ?? null ) || $response->totalHits < 0 || ! is_array( $response->hits ?? null ) ) {
+			return new WP_Error( 'pixabay_invalid_response', __( 'Pixabay returned an invalid search response.', 'd4plib' ) );
+		}
+
+		return $response;
+	}
+
+	private function _format_image( $response ) : Image {
 		return new Image( $response );
 	}
 
-	private function _format_video( $response ) {
+	private function _format_video( $response ) : Video {
 		return new Video( $response );
 	}
 }

@@ -20,6 +20,10 @@ cssFiles.forEach((file) => {
     assert.doesNotMatch(readFileSync(resolve(cssDir, file), 'utf8'), /\r?\n/);
 });
 
+assert.deepEqual(readdirSync(resolve(distDir, 'field-text')).sort(), [
+    'field-text.css',
+    'field-text.umd.js'
+]);
 assert.deepEqual(readdirSync(resolve(distDir, 'field-up')).sort(), [
     'field-up.css',
     'field-up.umd.js'

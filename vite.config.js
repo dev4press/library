@@ -105,10 +105,11 @@ export default defineConfig({
                     }
                 },
                 {
-                    src: 'node_modules/@dev4press/field-text/dist/field-text.umd.js',
+                    src: 'node_modules/@dev4press/field-text/dist/field-text.umd.cjs',
                     dest: 'field-text',
                     rename: {
-                        stripBase: true
+                        stripBase: true,
+                        name: 'field-text.umd.js'
                     }
                 },
                 {

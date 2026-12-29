@@ -1,9 +1,9 @@
 # Dev4Press Library
 ## About
 
-* Version: v5.6.5
-* Build:   5650
-* Release: 2026.10.31.
+* Version: v5.6.6
+* Build:   5660
+* Release: 2026.12.29.
 * Author:  Milan Petrovic
 * Email:   support@dev4press.com
 * Website: https://www.dev4press.com/
