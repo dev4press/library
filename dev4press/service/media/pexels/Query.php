@@ -27,6 +27,8 @@
 
 namespace Dev4Press\v56\Service\Media\Pexels;
 
+use WP_Error;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -80,14 +82,11 @@ class Query {
 		if ( ! isset( $this->_cache[ $key ] ) ) {
 			$url = add_query_arg( $args, $this->_api_url . 'search' );
 
-			$raw = $this->_request( $url );
+			$response = $this->_search_response( $url, 'photos' );
 
-			if ( is_wp_error( $raw ) ) {
-				return $raw;
+			if ( is_wp_error( $response ) ) {
+				return $response;
 			}
-
-			$body     = wp_remote_retrieve_body( $raw );
-			$response = json_decode( $body );
 
 			$out = array(
 				'page'     => $response->page,
@@ -139,14 +138,11 @@ class Query {
 		if ( ! isset( $this->_cache[ $key ] ) ) {
 			$url = add_query_arg( $args, $this->_api_url . 'videos/search' );
 
-			$raw = $this->_request( $url );
+			$response = $this->_search_response( $url, 'videos' );
 
-			if ( is_wp_error( $raw ) ) {
-				return $raw;
+			if ( is_wp_error( $response ) ) {
+				return $response;
 			}
-
-			$body     = wp_remote_retrieve_body( $raw );
-			$response = json_decode( $body );
 
 			$out = array(
 				'page'     => $response->page,
@@ -165,6 +161,39 @@ class Query {
 		return $this->_cache[ $key ];
 	}
 
+	private function _search_response( $url, string $results_field ) {
+		$raw = $this->_request( $url );
+
+		if ( is_wp_error( $raw ) ) {
+			return $raw;
+		}
+
+		$status = (int) wp_remote_retrieve_response_code( $raw );
+
+		if ( 200 !== $status ) {
+			return new WP_Error(
+				'pexels_http_error',
+				sprintf(
+					/* translators: %d: HTTP status code. */
+					__( 'Pexels search returned HTTP status %d.', 'd4plib' ),
+					$status
+				)
+			);
+		}
+
+		$response = json_decode( wp_remote_retrieve_body( $raw ) );
+
+		if ( ! is_int( $response->page ?? null ) ||
+		     ! is_int( $response->per_page ?? null ) ||
+		     ! is_int( $response->total_results ?? null ) ||
+		     $response->total_results < 0 ||
+		     ! is_array( $response->$results_field ?? null ) ) {
+			return new WP_Error( 'pexels_invalid_response', __( 'Pexels returned an invalid search response.', 'd4plib' ) );
+		}
+
+		return $response;
+	}
+
 	private function _request( $url ) {
 		$args = array(
 			'timeout' => 15,
@@ -176,11 +205,11 @@ class Query {
 		return wp_remote_get( $url, $args );
 	}
 
-	private function _format_image( $response ) {
+	private function _format_image( $response ) : Image {
 		return new Image( $response );
 	}
 
-	private function _format_video( $response ) {
+	private function _format_video( $response ) : Video {
 		return new Video( $response );
 	}
 }
