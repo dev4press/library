@@ -13,7 +13,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "esbuild": "^0.28.2",
-    "eslint": "^10.1.0",
+    "eslint": "^10.16.0",
     "globals": "^17.4.0",
     "sass": "^1.102.0",
     "stylelint": "^17.6.0",
