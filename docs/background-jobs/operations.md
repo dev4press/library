@@ -41,6 +41,17 @@ when the definition opts into replay and still has crash allowance. Jobs with ex
 reconciliation before automatic replay. Inspect the run's error and partial results before starting fresh. A new
 start after a terminal outcome creates a new UUID.
 
+## Reading the admin panel
+
+Check **Last progress** for the last durable change to the work and **Worker heartbeat** for the last recorded
+claim or step. **Last refreshed** is when the panel last received a report. If live updates disconnect, the panel
+keeps the last report visible. Open **View results** to inspect committed findings when the plugin provides a
+results screen. A retrying run shows its last error and its next eligible retry time. A cancelling run waits for
+its worker to yield or its lease to expire.
+
+[Running with partial results](images/panel-running.png) · [Waiting for a retry](images/panel-retrying.png) ·
+[Cancellation requested](images/panel-cancelling.png) · [Cancelled with retained results](images/panel-cancelled.png)
+
 ## Completion listeners and retention
 
 Set `notify_completion: true` in the job's policy to receive the `dev4press_v57_jobs_finished` WordPress action.

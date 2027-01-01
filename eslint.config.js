@@ -1,11 +1,23 @@
-const js = require("@eslint/js");
-const globals = require("globals");
+import js from "@eslint/js";
+import parser from "@typescript-eslint/parser";
+import globals from "globals";
 
-module.exports = [
+export default [
   {
     ignores: ["**/*.min.js"]
   },
   js.configs.recommended,
+  {
+    files: ["src/scripts/job-panel.ts"],
+    languageOptions: {
+      parser,
+      globals: globals.browser
+    },
+    rules: {
+      "no-unused-vars": "off",
+      "no-undef": "off"
+    }
+  },
   {
     files: ["src/scripts/**/*.js"],
     languageOptions: {

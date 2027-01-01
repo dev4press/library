@@ -54,10 +54,14 @@ final class Recovery {
 	 * Register the one-minute WordPress Cron recurrence.
 	 *
 	 * @param array<string, array{interval: int, display: string}> $schedules Known recurrences.
+	 *
 	 * @return array<string, array{interval: int, display: string}> Recurrences including jobs recovery.
 	 */
 	public function schedules( array $schedules ): array {
-		$schedules[ self::INTERVAL ] = array( 'interval' => MINUTE_IN_SECONDS, 'display' => __( 'Background jobs recovery', 'd4plib' ) );
+		$schedules[ self::INTERVAL ] = array(
+			'interval' => MINUTE_IN_SECONDS,
+			'display'  => __( 'Background jobs recovery', 'd4plib' )
+		);
 
 		return $schedules;
 	}
@@ -73,7 +77,7 @@ final class Recovery {
 				return true;
 			}
 
-			$next = ( intdiv( time(), MINUTE_IN_SECONDS ) + 1 ) * MINUTE_IN_SECONDS;
+			$next   = ( intdiv( time(), MINUTE_IN_SECONDS ) + 1 ) * MINUTE_IN_SECONDS;
 			$result = wp_schedule_event( $next, self::INTERVAL, self::HOOK, array(), true );
 
 			return $result === true || (bool) wp_next_scheduled( self::HOOK );
@@ -101,10 +105,10 @@ final class Recovery {
 			}
 
 			$recovery_scheduled = $recover || $this->ensure_scheduled();
-			$delivery = new Delivery( $run, $state['generation'], $state['due_at'] );
+			$delivery           = new Delivery( $run, $state['generation'], $state['due_at'] );
 			try {
 				$use_ajax = ! $recover && $state['transport'] === 'ajax' && $delivery->due_at <= time();
-				$result = $use_ajax ? AjaxTrigger::i()->dispatch( $delivery ) : CronTrigger::i()->dispatch( $delivery );
+				$result   = $use_ajax ? AjaxTrigger::i()->dispatch( $delivery ) : CronTrigger::i()->dispatch( $delivery );
 			} catch ( Throwable ) {
 				$result = new DispatchResult( 'dispatch_exception' );
 			}
@@ -132,11 +136,11 @@ final class Recovery {
 		}
 
 		sort( $keys, SORT_STRING );
-		$cursor = (string) get_option( self::CURSOR, '' );
-		$next = array_values( array_filter( $keys, static fn( string $key ): bool => strcmp( $key, $cursor ) > 0 ) );
-		$window = array_slice( array_merge( $next, array_slice( $keys, 0, count( $keys ) - count( $next ) ) ), 0, self::BATCH );
-		$site = get_current_blog_id();
-		$store = OptionStore::i();
+		$cursor   = (string) get_option( self::CURSOR, '' );
+		$next     = array_values( array_filter( $keys, static fn( string $key ): bool => strcmp( $key, $cursor ) > 0 ) );
+		$window   = array_slice( array_merge( $next, array_slice( $keys, 0, count( $keys ) - count( $next ) ) ), 0, self::BATCH );
+		$site     = get_current_blog_id();
+		$store    = OptionStore::i();
 		$deadline = hrtime( true ) + 5_000_000_000;
 		foreach ( $window as $key ) {
 			update_option( self::CURSOR, $key, false );
@@ -169,7 +173,7 @@ final class Recovery {
 	 * @param string $key Registered job key.
 	 */
 	private function notify( int $site, string $key ): void {
-		$store = OptionStore::i();
+		$store  = OptionStore::i();
 		$notice = $store->claim_notification( $site, $key );
 		if ( $notice === null ) {
 			return;

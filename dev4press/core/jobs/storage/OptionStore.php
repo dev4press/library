@@ -131,16 +131,18 @@ final class OptionStore {
 	public function claim( RunRef $run, int $generation ): ?Claim {
 		return $this->with_run( $run, function ( OptionTransaction $tx, array $slot, array $header ) use ( $run, $generation ) {
 			$now = $tx->now();
-			if ( $slot['active'] !== $run->id || $header['generation'] !== $generation ||
-			     ! in_array( $header['state'], array( 'queued', 'retry_wait' ), true ) || $header['due_at'] > $now ) {
+			if (
+				$slot['active'] !== $run->id || $header['generation'] !== $generation ||
+				! in_array( $header['state'], array( 'queued', 'retry_wait' ), true ) || $header['due_at'] > $now
+			) {
 				return null;
 			}
 
-			$header['state']        = 'running';
-			$header['token']        = bin2hex( random_bytes( 24 ) );
-			$header['expires_at']   = $now + $header['policy']['lease_seconds'];
-			$header['heartbeat_at'] = $now;
-			$header['due_at']       = null;
+			$header['state']          = 'running';
+			$header['token']          = bin2hex( random_bytes( 24 ) );
+			$header['expires_at']     = $now + $header['policy']['lease_seconds'];
+			$header['heartbeat_at']   = $now;
+			$header['due_at']         = null;
 			$header['dispatch_error'] = null;
 			++ $header['slices'];
 			++ $header['revision'];
@@ -164,8 +166,10 @@ final class OptionStore {
 
 		return $this->with_run( $run, function ( OptionTransaction $tx, array $slot, array $header ) use ( $run, $claim, $step ) {
 			$now = $tx->now();
-			if ( $slot['active'] !== $run->id || $header['generation'] !== $claim->generation ||
-			     $header['token'] !== $claim->token || $header['expires_at'] <= $now ) {
+			if (
+				$slot['active'] !== $run->id || $header['generation'] !== $claim->generation ||
+				$header['token'] !== $claim->token || $header['expires_at'] <= $now
+			) {
 				throw new JobError( 'stale_claim', 'This slice no longer owns the run.' );
 			}
 
@@ -246,7 +250,8 @@ final class OptionStore {
 			if ( ! in_array( $header['state'], array(
 					'running',
 					'cancelling'
-				), true ) || $header['expires_at'] > $now ) {
+				), true ) || $header['expires_at'] > $now
+			) {
 				return $this->snapshot( $run, $header );
 			}
 
@@ -313,8 +318,13 @@ final class OptionStore {
 	 */
 	public function delivery_state( RunRef $run ): array {
 		return $this->with_run( $run, fn( OptionTransaction $tx, array $slot, array $header ) => array_intersect_key(
-			$header, array_flip( array( 'generation', 'state', 'due_at', 'expires_at' ) )
-		) + array( 'transport' => $header['policy']['delivery'] ?? 'cron' ) );
+			                                                                                         $header, array_flip( array(
+				                                                                                         'generation',
+				                                                                                         'state',
+				                                                                                         'due_at',
+				                                                                                         'expires_at'
+			                                                                                         ) )
+		                                                                                         ) + array( 'transport' => $header['policy']['delivery'] ?? 'cron' ) );
 	}
 
 	/**
@@ -326,8 +336,10 @@ final class OptionStore {
 	 */
 	public function record_dispatch_error( RunRef $run, int $generation, string $code ): void {
 		$this->with_run( $run, function ( OptionTransaction $tx, array $slot, array $header ) use ( $run, $generation, $code ) {
-			if ( $slot['active'] === $run->id && $header['generation'] === $generation &&
-			     $header['due_at'] !== null && ( $header['dispatch_error'] ?? null ) !== $code ) {
+			if (
+				$slot['active'] === $run->id && $header['generation'] === $generation &&
+				$header['due_at'] !== null && ( $header['dispatch_error'] ?? null ) !== $code
+			) {
 				$header['dispatch_error'] = $code;
 				$this->publish( $tx, $run, $header );
 			}
@@ -338,6 +350,7 @@ final class OptionStore {
 	 * Check for cancellation and valid ownership between units using the database clock.
 	 *
 	 * @param Claim $claim Current slice ownership receipt.
+	 *
 	 * @return bool Whether the owner may continue doing work.
 	 */
 	public function can_work( Claim $claim ): bool {
@@ -353,6 +366,7 @@ final class OptionStore {
 	 *
 	 * @param int $site Owning WordPress site ID.
 	 * @param string $key Registered job key.
+	 *
 	 * @return CompletionNotice|null Leased notification, or null when there is no eligible delivery.
 	 */
 	public function claim_notification( int $site, string $key ): ?CompletionNotice {
@@ -364,7 +378,7 @@ final class OptionStore {
 			}
 
 			$notice = $tx->read( $name, true );
-			$now = $tx->now();
+			$now    = $tx->now();
 			if ( $notice['due_at'] > $now ) {
 				return null;
 			}
@@ -378,9 +392,9 @@ final class OptionStore {
 			}
 
 			++ $notice['attempts'];
-			$notice['token'] = bin2hex( random_bytes( 24 ) );
+			$notice['token']  = bin2hex( random_bytes( 24 ) );
 			$notice['due_at'] = $now + self::NOTIFICATION_LEASE;
-			$leased = $this->notification_name( $run, $notice['due_at'] );
+			$leased           = $this->notification_name( $run, $notice['due_at'] );
 			$tx->write( $leased, $notice );
 
 			return new CompletionNotice( new RunStatus( $run, ...$notice['status'] ), $leased, $notice['token'] );
@@ -398,7 +412,7 @@ final class OptionStore {
 		$this->transaction( $run->site, function ( OptionTransaction $tx ) use ( $run, $delivery, $success ) {
 			$tx->read( $this->slot( $run->key ), true );
 			$notice = $tx->read( $delivery->option, true );
-			$now = $tx->now();
+			$now    = $tx->now();
 			if ( $notice === null || $notice['token'] !== $delivery->token || $notice['due_at'] <= $now ) {
 				return;
 			}
@@ -406,7 +420,7 @@ final class OptionStore {
 			$tx->delete( $delivery->option );
 			$this->notification_error( $tx, $run, $success ? null : 'notification_failed' );
 			if ( ! $success && $notice['attempts'] < $notice['limit'] ) {
-				$notice['token'] = null;
+				$notice['token']  = null;
 				$notice['due_at'] = $now + min( 300, 5 * 2 ** ( $notice['attempts'] - 1 ) );
 				$tx->write( $this->notification_name( $run, $notice['due_at'] ), $notice );
 			}
@@ -428,33 +442,81 @@ final class OptionStore {
 			throw new InvalidArgumentException( 'Invalid activity cursor.' );
 		}
 
-		return $this->with_run( $run, function ( OptionTransaction $tx, array $slot, array $header ) use ( $run, $after ) {
-			$bounds    = $header['activity'];
-			$events    = array();
-			$truncated = false;
-			for ( $page = $bounds['first']; $page < $bounds['pages']; ++ $page ) {
-				$items = $tx->read( $this->activity( $run ) . $page ) ?? array();
-				if ( $page === $bounds['first'] && $items ) {
-					$truncated = $after < $items[0]['sequence'] - 1;
-				}
-				$events = array_values( array_filter( $items, static fn( array $event ) => $event['sequence'] > $after ) );
-				if ( $events ) {
-					break;
-				}
-			}
-			$next = $events ? end( $events )['sequence'] : min( $after, $bounds['count'] );
+		return $this->with_run( $run, fn( OptionTransaction $tx, array $slot, array $header ) => $this->report_page( $tx, $run, $slot, $header, $after ) );
+	}
 
-			$status  = $this->snapshot( $run, $header );
-			$actions = $status->terminal() ? array( 'clear' ) : array();
-			if ( $slot['active'] === null ) {
-				$actions[] = 'start';
-			} elseif ( $slot['active'] === $run->id && $header['state'] !== 'cancelling' ) {
-				$actions[] = 'cancel';
+	/**
+	 * Select the current run and read its page while holding the job slot lock.
+	 *
+	 * @param int $site Current WordPress site ID.
+	 * @param string $key Registered job key.
+	 * @param string $seen_run Run ID that owns the supplied cursor.
+	 * @param int $after Last activity sequence seen for that run.
+	 * @return Report|null Current report, or null if no run is retained.
+	 * @throws InvalidArgumentException If the cursor is negative.
+	 * @throws JobError If the report cannot be read.
+	 */
+	public function read_current_report( int $site, string $key, string $seen_run, int $after ): ?Report {
+		if ( $after < 0 ) {
+			throw new InvalidArgumentException( 'Invalid activity cursor.' );
+		}
+
+		return $this->transaction( $site, function ( OptionTransaction $tx ) use ( $site, $key, $seen_run, $after ) {
+			$slot = $tx->read( $this->slot( $key ), true ) ?? self::EMPTY_SLOT;
+			$id   = $slot['active'] ?? $slot['history'][0] ?? null;
+
+			if ( $id === null ) {
+				return null;
 			}
 
-			return new Report( $status, $actions, $this->decode_fields( $header['summary'] ),
-				$events, $next, $next < $bounds['count'], $truncated );
+			$run = new RunRef( $site, $key, $id );
+
+			return $this->report_page( $tx, $run, $slot, $this->header( $tx, $run ), $id === $seen_run ? $after : 0 );
 		} );
+	}
+
+	/**
+	 * Assemble a report while the caller's transaction holds the slot and run locks.
+	 *
+	 * @param OptionTransaction $tx Active site transaction.
+	 * @param RunRef $run The selected run.
+	 * @param array $slot Locked job slot.
+	 * @param array $header Locked run header.
+	 * @param int $after Last sequence seen for this run.
+	 * @return Report One consistent activity page and its run snapshot.
+	 */
+	private function report_page( OptionTransaction $tx, RunRef $run, array $slot, array $header, int $after ): Report {
+		$bounds    = $header['activity'];
+		$events    = array();
+		$truncated = false;
+
+		for ( $page = $bounds['first']; $page < $bounds['pages']; ++ $page ) {
+			$items = $tx->read( $this->activity( $run ) . $page ) ?? array();
+
+			if ( $page === $bounds['first'] && $items ) {
+				$truncated = $after < $items[0]['sequence'] - 1;
+			}
+
+			$events = array_values( array_filter( $items, static fn( array $event ) => $event['sequence'] > $after ) );
+
+			if ( $events ) {
+				break;
+			}
+		}
+
+		$next = $events ? end( $events )['sequence'] : min( $after, $bounds['count'] );
+
+		$status  = $this->snapshot( $run, $header );
+		$actions = $status->terminal() ? array( 'clear' ) : array();
+
+		if ( $slot['active'] === null ) {
+			$actions[] = 'start';
+		} elseif ( $slot['active'] === $run->id && $header['state'] !== 'cancelling' ) {
+			$actions[] = 'cancel';
+		}
+
+		return new Report( $status, $actions, $this->decode_fields( $header['summary'] ),
+			$events, $next, $next < $bounds['count'], $truncated );
 	}
 
 	/**
@@ -596,7 +658,8 @@ final class OptionStore {
 			     ( $total === null ? $accuracy !== null : ! is_int( $total ) || $total < 0 || ! in_array( $accuracy, array(
 					     'exact',
 					     'estimated'
-				     ), true ) ) ) {
+				     ), true ) )
+			) {
 				throw new JobError( 'invalid_payload', 'The total and its accuracy must agree.' );
 			}
 			$header['total']    = $total;
@@ -669,7 +732,8 @@ final class OptionStore {
 			if ( ! is_array( $event ) || ! is_string( $event['code'] ?? null ) ||
 			     ! preg_match( '/^[a-z][a-z0-9_]{0,63}$/D', $event['code'] ) ||
 			     ! in_array( $event['severity'] ?? '', array( 'info', 'warning', 'error' ), true ) ||
-			     ! is_array( $event['params'] ?? array() ) ) {
+			     ! is_array( $event['params'] ?? array() )
+			) {
 				throw new JobError( 'invalid_payload', 'The activity event has an invalid format.' );
 			}
 			$event = array(
@@ -730,8 +794,12 @@ final class OptionStore {
 		$status = get_object_vars( $this->snapshot( $run, $header ) );
 		unset( $status['run'] );
 		$tx->write( $this->notification_name( $run, $now ), array(
-			'id' => $run->id, 'status' => $status, 'due_at' => $now,
-			'attempts' => 0, 'limit' => 1 + $header['policy']['max_retries'], 'token' => null,
+			'id'       => $run->id,
+			'status'   => $status,
+			'due_at'   => $now,
+			'attempts' => 0,
+			'limit'    => 1 + $header['policy']['max_retries'],
+			'token'    => null,
 		) );
 	}
 
@@ -754,6 +822,7 @@ final class OptionStore {
 	 * Derive the option prefix for due-ordered notification lookup.
 	 *
 	 * @param string $key Registered job key.
+	 *
 	 * @return string Notification row prefix.
 	 */
 	private function notification_prefix( string $key ): string {
@@ -765,6 +834,7 @@ final class OptionStore {
 	 *
 	 * @param RunRef $run Run being announced.
 	 * @param int $due_at Database Unix timestamp when the notification can be claimed.
+	 *
 	 * @return string Exact outbox option name.
 	 */
 	private function notification_name( RunRef $run, int $due_at ): string {

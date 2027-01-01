@@ -22,6 +22,7 @@ final class Delivery {
 	 * @param RunRef $run Exact run to wake.
 	 * @param int $generation Expected claim generation.
 	 * @param int $due_at Earliest Unix timestamp for the delivery.
+	 *
 	 * @throws InvalidArgumentException If the generation or due time is invalid.
 	 */
 	public function __construct(
@@ -40,20 +41,29 @@ final class Delivery {
 	 * @return array{string, int, string, string, int, int} Protocol, site, key, UUID, generation, and due time.
 	 */
 	public function args(): array {
-		return array( self::PROTOCOL, $this->run->site, $this->run->key, $this->run->id, $this->generation, $this->due_at );
+		return array(
+			self::PROTOCOL,
+			$this->run->site,
+			$this->run->key,
+			$this->run->id,
+			$this->generation,
+			$this->due_at
+		);
 	}
 
 	/**
 	 * Validate the protocol and decode the transport arguments.
 	 *
 	 * @param array<mixed> $args Transport arguments in canonical order.
+	 *
 	 * @return self The validated delivery.
 	 * @throws InvalidArgumentException If the arguments are invalid.
 	 */
 	public static function from_args( array $args ): self {
 		if ( ! array_is_list( $args ) || count( $args ) !== 6 || $args[0] !== self::PROTOCOL ||
 		     ! is_int( $args[1] ) || ! is_string( $args[2] ) || ! is_string( $args[3] ) ||
-		     ! is_int( $args[4] ) || ! is_int( $args[5] ) ) {
+		     ! is_int( $args[4] ) || ! is_int( $args[5] )
+		) {
 			throw new InvalidArgumentException( 'Invalid job delivery arguments.' );
 		}
 

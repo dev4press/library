@@ -91,7 +91,8 @@ final class OptionTransaction {
 				if ( ! $error instanceof mysqli_sql_exception || ! in_array( $error->getCode(), array(
 						1205,
 						1213
-					), true ) || $attempt >= 2 ) {
+					), true ) || $attempt >= 2
+				) {
 					throw $error;
 				}
 

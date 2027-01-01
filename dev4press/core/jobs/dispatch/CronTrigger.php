@@ -30,6 +30,7 @@ final class CronTrigger {
 	 * Schedule one event for the stored delivery identity.
 	 *
 	 * @param Delivery $delivery Committed continuation to schedule on its owning site.
+	 *
 	 * @return DispatchResult Whether WordPress accepted or already stored the event.
 	 */
 	public function dispatch( Delivery $delivery ): DispatchResult {

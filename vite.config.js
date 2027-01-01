@@ -14,6 +14,8 @@ const scriptInputs = Object.fromEntries(
             resolve(root, 'src/scripts', entry.name)
         ])
 );
+scriptInputs['job-panel'] = resolve(root, 'src/scripts/job-panel.ts');
+
 const scssInputs = readdirSync(resolve(root, 'src/scss'), {withFileTypes: true})
     .filter((entry) => entry.isFile() && entry.name.endsWith('.scss') && !entry.name.startsWith('_'))
     .map((entry) => resolve(root, 'src/scss', entry.name));

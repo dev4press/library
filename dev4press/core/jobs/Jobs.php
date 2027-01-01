@@ -56,6 +56,10 @@ final class Jobs {
 
 		$this->definitions[ $key ] = $job;
 		Recovery::i()->ensure_scheduled();
+
+		if ( wp_doing_ajax() ) {
+			Admin::i();
+		}
 	}
 
 	/**
@@ -156,11 +160,40 @@ final class Jobs {
 	 * @throws JobError If the run is unavailable, viewing access is denied, or storage fails.
 	 */
 	public function report( RunRef $run, int $after = 0 ): Report {
-		$panel   = $this->authorize( $this->definition( $run->key ), $run->site );
-		$report  = OptionStore::i()->read_report( $run, $after );
-		$actions = $this->can( $run->site, $panel->manage_capability ) ? $report->actions : array();
+		$panel = $this->authorize( $this->definition( $run->key ), $run->site );
 
+		return $this->visible_report( $panel, OptionStore::i()->read_report( $run, $after ) );
+	}
+
+	/**
+	 * Read the current run and its activity from the same storage transaction.
+	 *
+	 * @param string $key Registered job key.
+	 * @param string $seen_run Run ID that owns the caller's activity cursor.
+	 * @param int $after Last activity sequence seen for that run.
+	 * @return Report|null Authorized report, or null if no run is retained.
+	 * @throws InvalidArgumentException If the cursor is negative.
+	 * @throws JobError If access is denied or the report cannot be read.
+	 */
+	public function current_report( string $key, string $seen_run = '', int $after = 0 ): ?Report {
+		$site   = get_current_blog_id();
+		$panel  = $this->authorize( $this->definition( $key ), $site );
+		$report = OptionStore::i()->read_current_report( $site, $key, $seen_run, $after );
+
+		return $report === null ? null : $this->visible_report( $panel, $report );
+	}
+
+	/**
+	 * Restrict actions and format only the summary fields declared public by the job.
+	 *
+	 * @param PanelSpec $panel Authorized job's panel settings.
+	 * @param Report $report Consistent store snapshot.
+	 * @return Report Report filtered for the current user.
+	 */
+	private function visible_report( PanelSpec $panel, Report $report ): Report {
+		$actions = $this->can( $report->status->run->site, $panel->manage_capability ) ? $report->actions : array();
 		$metrics = array();
+
 		foreach ( $panel->metrics as $field => $formatter ) {
 			if ( array_key_exists( $field, $report->metrics ) ) {
 				$value             = $report->metrics[ $field ];

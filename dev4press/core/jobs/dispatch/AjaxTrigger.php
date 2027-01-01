@@ -37,6 +37,7 @@ final class AjaxTrigger {
 	 * Submit the delivery to this site's configured worker endpoint.
 	 *
 	 * @param Delivery $delivery A due continuation.
+	 *
 	 * @return DispatchResult Whether the HTTP client opened the request successfully.
 	 */
 	public function dispatch( Delivery $delivery ): DispatchResult {
@@ -81,6 +82,7 @@ final class AjaxTrigger {
 	 * @param string $signature Hexadecimal HMAC from the sending server.
 	 * @param int $site Site serving the request.
 	 * @param int $now Current Unix timestamp.
+	 *
 	 * @return Delivery The authenticated continuation.
 	 * @throws InvalidArgumentException If authentication or payload validation fails.
 	 */
@@ -91,7 +93,8 @@ final class AjaxTrigger {
 
 		$decoded = json_decode( $payload, true, 8 );
 		if ( ! is_array( $decoded ) || ! array_is_list( $decoded ) || count( $decoded ) !== 2 ||
-		     ! is_array( $decoded[0] ) || ! is_int( $decoded[1] ) || $decoded[1] <= $now || $decoded[1] > $now + self::TTL ) {
+		     ! is_array( $decoded[0] ) || ! is_int( $decoded[1] ) || $decoded[1] <= $now || $decoded[1] > $now + self::TTL
+		) {
 			throw new InvalidArgumentException( 'Invalid or expired job delivery credential.' );
 		}
 
@@ -107,6 +110,7 @@ final class AjaxTrigger {
 	 * Sign a worker payload using the configured WordPress authentication salt.
 	 *
 	 * @param string $payload Canonical encoded delivery credential.
+	 *
 	 * @return string Hexadecimal HMAC.
 	 */
 	private function signature( string $payload ): string {

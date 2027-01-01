@@ -15,6 +15,7 @@ are case-sensitive and use slash-separated lowercase ASCII segments with letters
 | `cancel($run)` | Requires management capability on the owning site. Returns the updated run, or an already committed terminal outcome. |
 | `clear($run)` | Requires management capability on the owning site and a terminal run. Makes the run immediately unavailable, then purges one bounded batch. The store can resume an interrupted purge. |
 | `report($run, $after)` | Requires viewing capability. Returns status, permitted actions, allowlisted summary metrics, and a page of events with sequence greater than the nonnegative cursor. Follow `next` while `more` is true. `truncated` indicates evicted history. |
+| `current_report($key, $seen_run, $after)` | Requires viewing capability on the current site. Selects the active or newest retained run and reads its report in one transaction. Returns `null` when no run is retained. Pass the run ID that owns the nonnegative cursor. The report starts at the first retained event when the selected run changes. |
 | `results($run, $query)` | Requires viewing capability. Returns a zero-based page of a named collection, total pages, and total records. An out-of-range page is empty. Results are readable for active and retained runs. |
 | `definition($key)` | Resolves a registered definition for engine integration. This method reads no run data. |
 

@@ -21,7 +21,9 @@ final class PanelSpec {
 	 * @param string $unit Singular processed-unit label.
 	 * @param string $units Plural processed-unit label.
 	 * @param array<string, string|Closure> $metrics Public summary fields mapped to labels or value formatters.
-	 * @param Closure|null $results_url Optional callback for a run-specific results URL.
+	 * @param Closure|null $results_url Optional callback accepting RunRef and returning a results URL or null.
+	 * @param Closure|null $activity_message Optional callback accepting an event code and parameters and returning
+	 *                                      localized plain text or null to use the default label.
 	 *
 	 * @throws InvalidArgumentException If either capability is empty.
 	 */
@@ -32,7 +34,8 @@ final class PanelSpec {
 		public readonly string $unit = 'item',
 		public readonly string $units = 'items',
 		public readonly array $metrics = array(),
-		public readonly ?Closure $results_url = null
+		public readonly ?Closure $results_url = null,
+		public readonly ?Closure $activity_message = null
 	) {
 		if ( trim( $view_capability ) === '' || trim( $manage_capability ) === '' ) {
 			throw new InvalidArgumentException( 'Job capabilities are required.' );

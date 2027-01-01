@@ -14,6 +14,7 @@ use Dev4Press\v57\Core\Jobs\Storage\OptionStore;
 use Dev4Press\v57\Core\Jobs\WorkContext;
 use InvalidArgumentException;
 use Throwable;
+use TypeError;
 
 /**
  * Runs one claimed slice outside the store transaction and publishes its accepted outcome.
@@ -44,7 +45,7 @@ final class Worker {
 		$store = OptionStore::i();
 		try {
 			$definition = Jobs::i()->definition( $run->key );
-			$claim = $store->claim( $run, $delivery->generation );
+			$claim      = $store->claim( $run, $delivery->generation );
 			if ( $claim === null ) {
 				return;
 			}
@@ -68,8 +69,13 @@ final class Worker {
 				$step = $this->work( $definition, $claim, $policy, $budget );
 				try {
 					$status = $store->commit_step( $claim, $step );
-				} catch ( JobError | InvalidArgumentException | \TypeError $error ) {
-					if ( $error instanceof JobError && ! in_array( $error->reason, array( 'invalid_payload', 'no_progress' ), true ) ) {
+				} catch ( JobError|InvalidArgumentException|TypeError $error ) {
+					if (
+						$error instanceof JobError && ! in_array( $error->reason, array(
+							'invalid_payload',
+							'no_progress'
+						), true )
+					) {
 						throw $error;
 					}
 					$status = $store->commit_step( $claim, Step::fail( new JobError( 'invalid_step', 'The job returned an invalid step.' ) ) );
@@ -96,14 +102,15 @@ final class Worker {
 	 * @param Claim $claim Committed slice ownership and input fields.
 	 * @param Policy $policy Settings captured for the run.
 	 * @param Budget $budget Current slice budget.
+	 *
 	 * @return Step Proposed work outcome.
 	 * @throws JobError If checking the lease fails at the storage boundary.
 	 */
 	private function work( Definition $definition, Claim $claim, Policy $policy, Budget $budget ): Step {
-		$header = $claim->header;
-		$phase  = $header['phase'];
+		$header      = $claim->header;
+		$phase       = $header['phase'];
 		$store_error = null;
-		$reason = static function () use ( $budget, $claim, &$store_error ): ?string {
+		$reason      = static function () use ( $budget, $claim, &$store_error ): ?string {
 			try {
 				return $budget->yield_reason() ?? ( OptionStore::i()->can_work( $claim ) ? null : 'ownership_ended' );
 			} catch ( JobError $error ) {
@@ -121,8 +128,8 @@ final class Worker {
 				$step = $definition->initialize( new StartContext( $claim->run, $header['args'] ) );
 			} else {
 				$checkpoint = json_decode( $header['checkpoint'], true, 64, JSON_THROW_ON_ERROR );
-				$summary = json_decode( $header['summary'], true, 64, JSON_THROW_ON_ERROR );
-				$step = $definition->process( new WorkContext(
+				$summary    = json_decode( $header['summary'], true, 64, JSON_THROW_ON_ERROR );
+				$step       = $definition->process( new WorkContext(
 					$claim->run,
 					$header['args'],
 					$definition->hydrate_checkpoint( $checkpoint, $header['schema'] ),

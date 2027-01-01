@@ -30,13 +30,13 @@ final class Budget {
 			$ceiling = 30;
 		} else {
 			$php_limit = (int) $php_limit;
-			$ceiling = $php_limit === 0 ? 120 : $php_limit * 0.8;
+			$ceiling   = $php_limit === 0 ? 120 : $php_limit * 0.8;
 		}
-		$used      = max( 0, microtime( true ) - ( $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime( true ) ) );
-		$remaining = min( $policy->slice_seconds, $ceiling - $used - $policy->save_reserve, $lease_remaining - $policy->save_reserve );
+		$used           = max( 0, microtime( true ) - ( $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime( true ) ) );
+		$remaining      = min( $policy->slice_seconds, $ceiling - $used - $policy->save_reserve, $lease_remaining - $policy->save_reserve );
 		$this->deadline = hrtime( true ) / 1e9 + $remaining;
 
-		$memory = self::memory_bytes( ini_get( 'memory_limit' ) );
+		$memory                 = self::memory_bytes( ini_get( 'memory_limit' ) );
 		$this->memory_threshold = $memory === null ? null : $memory - min( intdiv( $memory, 10 ), 8 * 1024 * 1024 );
 	}
 
@@ -66,6 +66,7 @@ final class Budget {
 	 * Parse PHP's effective memory limit, including bare bytes and binary suffixes.
 	 *
 	 * @param string|false $value Effective ini value.
+	 *
 	 * @return int|null Positive limit in bytes, or null for an unlimited setting.
 	 */
 	public static function memory_bytes( string|false $value ): ?int {

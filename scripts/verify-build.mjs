@@ -15,6 +15,8 @@ const scssEntries = readdirSync(scssDir, {withFileTypes: true})
 const cssFiles = readdirSync(cssDir).sort();
 
 assert.deepEqual(cssFiles, scssEntries);
+assert.ok(cssFiles.includes('job-panel.min.css'));
+assert.match(readFileSync(resolve(distDir, 'job-panel.min.js'), 'utf8'), /data-job-panel/);
 cssFiles.forEach((file) => {
     assert.match(file, /\.min\.css$/);
     assert.doesNotMatch(readFileSync(resolve(cssDir, file), 'utf8'), /\r?\n/);

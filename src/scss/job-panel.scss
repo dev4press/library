@@ -1,0 +1,155 @@
+@use 'includes/variables' as library;
+
+.d4p-job-panel {
+    --job-accent: var(--wp-admin-theme-color, #{library.$color-layout-accent});
+    --job-indeterminate: repeating-linear-gradient(
+        135deg,
+        #{library.$color-section-background} 0 6px,
+        #{library.$color-header-background} 6px 12px
+    );
+
+    background: library.$color-main-background;
+    border: 1px solid library.$color-main-border;
+    border-radius: library.$layout-main-border-radius;
+    color: library.$color-main-text;
+    display: grid;
+    gap: 1rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    padding: 1rem;
+
+    &[data-state="completed"] {
+        --job-accent: #{library.$color-button-active-background};
+    }
+
+    &[data-state="failed"] {
+        --job-accent: #{library.$color-button-inactive-background};
+    }
+
+    &[data-state="retry_wait"],
+    &[data-state="cancelling"] {
+        --job-accent: #805000;
+    }
+
+    &[data-state="cancelled"],
+    &[data-state="unavailable"],
+    &[data-state="empty"] {
+        --job-accent: #{library.$color-feature-icon-text};
+    }
+
+    [hidden] {
+        display: none;
+    }
+
+    h2,
+    h3,
+    p,
+    dl,
+    dd,
+    ol,
+    ul {
+        margin: 0;
+    }
+
+    &__header,
+    &__progress-label,
+    &__controls {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        justify-content: space-between;
+    }
+
+    &__badge {
+        align-items: center;
+        border: 1px solid var(--job-accent);
+        border-radius: library.$layout-badge-border-radius;
+        display: inline-flex;
+        font-weight: 600;
+        gap: 0.4em;
+        padding: 0.125em 0.5em;
+    }
+
+    &__controls {
+        justify-content: flex-end;
+
+        .button {
+            height: auto;
+            white-space: normal;
+        }
+
+        [aria-disabled="true"] {
+            opacity: 0.65;
+        }
+    }
+
+    progress {
+        accent-color: var(--job-accent);
+        block-size: 0.75rem;
+        display: block;
+        inline-size: 100%;
+        margin-block-start: 0.35rem;
+
+        &:indeterminate {
+            appearance: none;
+            background: var(--job-indeterminate);
+            border: 1px solid library.$color-main-border;
+        }
+
+        &:indeterminate::-webkit-progress-bar {
+            background: var(--job-indeterminate);
+        }
+    }
+
+    &__details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+
+        dt {
+            font-weight: 600;
+        }
+    }
+
+    &__activity {
+        border-block-start: 1px solid library.$color-main-border;
+        padding-block-start: 0.75rem;
+
+        ol {
+            list-style: none;
+            margin-block-start: 0.5rem;
+            padding: 0;
+        }
+
+        li {
+            border-block-end: 1px solid library.$color-section-background;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.125rem 1rem;
+            margin: 0;
+            padding-block: 0.35rem;
+        }
+    }
+
+    &__connection,
+    &__messages {
+        background: library.$color-section-background;
+        border-inline-start: 3px solid var(--job-accent);
+        padding: 0.5rem 0.75rem;
+    }
+
+    &__messages {
+        list-style: none;
+
+        li {
+            margin: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        progress {
+            animation: none;
+        }
+    }
+}

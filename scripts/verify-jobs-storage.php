@@ -173,9 +173,21 @@ try {
 	Jobs::i()->register( $definition );
 	wp_set_current_user( 0 );
 	$expect( $throws( 'forbidden', fn () => Jobs::i()->current( $key ) ), 'public API denies unauthorized reads' );
+	$expect( $throws( 'forbidden', fn () => Jobs::i()->current_report( $key ) ), 'current report requires viewing capability' );
 	$admin = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0];
 	wp_set_current_user( $admin );
 	$expect( Jobs::i()->current( $key )->state === 'cancelled', 'public API exposes authorized status' );
+
+	$old_report = Jobs::i()->current_report( $key );
+	$report_run = $store->start_or_get( $site, $key, array(), new Policy(), 1 )->run;
+	$store->commit_step( $store->claim( $report_run, 1 ), Step::complete( array(), 1, array(
+		'activity' => array( array( 'code' => 'reported', 'severity' => 'info' ) ),
+	) ) );
+	$new_report = Jobs::i()->current_report( $key, $old_report->status->run->id, $old_report->next );
+	$expect( $new_report->status->run->id === $report_run->id && $new_report->status->processed === 1 &&
+		count( $new_report->events ) === 1 && $new_report->next === 1, 'switching current runs resets the activity cursor' );
+	$expect( Jobs::i()->current_report( $key, $report_run->id, $new_report->next )->events === array(),
+		'polling the same run resumes from the activity cursor' );
 
 	if ( $second ) {
 		$fixtures[ $second ] = array( $key );
