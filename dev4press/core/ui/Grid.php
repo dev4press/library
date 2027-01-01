@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\UI\Grid
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\UI;
 
@@ -91,15 +66,15 @@ abstract class Grid {
         <?php
     }
 
-    public function has_items() : bool {
+    public function has_items(): bool {
         return ! empty( $this->items );
     }
 
-    protected function db() : ?DBLite {
+    protected function db(): ?DBLite {
         return null;
     }
 
-    protected function get_period_dropdown( $column, $table ) : array {
+    protected function get_period_dropdown( $column, $table ): array {
         global $wp_locale;
 
         $sql    = $this->get_period_dropdown_sql( $column, $table );
@@ -157,11 +132,11 @@ abstract class Grid {
         $this->complete();
     }
 
-    protected function get_period_dropdown_sql( $column, $table ) : string {
+    protected function get_period_dropdown_sql( $column, $table ): string {
         return "SELECT DISTINCT YEAR($column) AS year, MONTH($column) AS month FROM $table ORDER BY $column DESC";
     }
 
-    protected function timestamp_to_date( $value, string $split = '<br/>' ) : string {
+    protected function timestamp_to_date( $value, string $split = '<br/>' ): string {
         $timestamp = Library::i()->datetime()->timestamp_gmt_to_local( $value );
 
         return gmdate( 'Y.m.d', $timestamp ) . $split . '@ ' . gmdate( 'H:i:s', $timestamp );
@@ -387,7 +362,7 @@ abstract class Grid {
         echo '</tr>';
     }
 
-    protected function row_class( $item ) : string {
+    protected function row_class( $item ): string {
         return '';
     }
 

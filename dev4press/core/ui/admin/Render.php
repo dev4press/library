@@ -13,7 +13,7 @@ class Render {
 	}
 
 	/** @return Render */
-	public static function instance() : Render {
+	public static function instance(): Render {
 		static $instance = null;
 
 		if ( ! isset( $instance ) ) {
@@ -23,7 +23,7 @@ class Render {
 		return $instance;
 	}
 
-	public function icon_class( $name, $modifiers = array(), $extra_class = '' ) : string {
+	public function icon_class( $name, $modifiers = array(), $extra_class = '' ): string {
 		$dashicons = false;
 
 		if ( str_starts_with( $name, 'dashicons' ) ) {
@@ -48,7 +48,7 @@ class Render {
 		return $class;
 	}
 
-	public function icon( $name = '', $modifiers = array(), $extra_class = '' ) : string {
+	public function icon( $name = '', $modifiers = array(), $extra_class = '' ): string {
 		if ( empty( $name ) ) {
 			return '';
 		}
@@ -59,7 +59,7 @@ class Render {
 		return sprintf( $icon, esc_attr( $class ) );
 	}
 
-	public function settings_group_break( $label, $icon = '' ) : string {
+	public function settings_group_break( $label, $icon = '' ): string {
 		$break = '<div class="d4p-feature-group-break">';
 		$break .= '<h3 id="settings-group-break-' . sanitize_key( $label ) . '">' . $this->icon( $icon ) . $label . '</h2>';
 		$break .= '</div>';
@@ -67,7 +67,7 @@ class Render {
 		return $break;
 	}
 
-	public function settings_break( $label, $icon = '', $info = '' ) : string {
+	public function settings_break( $label, $icon = '', $info = '' ): string {
 		$break = '<div class="d4p-feature-break">';
 		$break .= '<h2 id="settings-break-' . sanitize_key( $label ) . '">' . $this->icon( $icon ) . $label . '</h3>';
 		$break .= '<div class="d4p-feature-break-info">';

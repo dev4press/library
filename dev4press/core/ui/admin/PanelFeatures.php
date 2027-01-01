@@ -11,7 +11,7 @@ abstract class PanelFeatures extends Panel {
 
 	public $settings_class = '';
 
-	protected function init_default_subpanels() : void {
+	protected function init_default_subpanels(): void {
 		$this->subpanels = array(
 			'index' => array(
 				'title' => __( 'Features Index', 'd4plib' ),
@@ -21,11 +21,11 @@ abstract class PanelFeatures extends Panel {
 		);
 	}
 
-	public function enqueue_scripts_early() : void {
+	public function enqueue_scripts_early(): void {
 		$this->a()->enqueue->js( 'mark' )->js( 'confirmsubmit' );
 	}
 
-	public function get_filter_counters() : array {
+	public function get_filter_counters(): array {
 		return array(
 			'all'       => array(
 				'label'    => __( 'All', 'd4plib' ),
@@ -46,7 +46,7 @@ abstract class PanelFeatures extends Panel {
 		);
 	}
 
-	public function get_filter_buttons() : array {
+	public function get_filter_buttons(): array {
 		return array(
 			'all'              => array(
 				'label'    => __( 'All', 'd4plib' ),
@@ -72,7 +72,7 @@ abstract class PanelFeatures extends Panel {
 		);
 	}
 
-	public function get_filter_counters_for_override() : array {
+	public function get_filter_counters_for_override(): array {
 		return array(
 			'all'      => array(
 				'label'    => __( 'All', 'd4plib' ),
@@ -89,7 +89,7 @@ abstract class PanelFeatures extends Panel {
 		);
 	}
 
-	public function get_filter_buttons_for_override() : array {
+	public function get_filter_buttons_for_override(): array {
 		return array(
 			'all'      => array(
 				'label'    => __( 'All', 'd4plib' ),

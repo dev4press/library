@@ -1,32 +1,10 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Admin\Plugin
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Admin;
 
+use Dev4Press\v57\Core\Options\Settings;
+use Dev4Press\v57\Core\Plugins\Core;
+use Dev4Press\v57\Core\Plugins\Wizard;
 use Dev4Press\v57\Core\UI\Admin\Panel;
 use Dev4Press\v57\Core\UI\Enqueue;
 use Dev4Press\v57\Library;
@@ -106,11 +84,11 @@ abstract class Plugin {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : static {
+	public static function instance(): static {
 		return static::i();
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $instance = array();
 
 		if ( ! isset( $instance[ static::class ] ) ) {
@@ -120,11 +98,11 @@ abstract class Plugin {
 		return $instance[ static::class ];
 	}
 
-	public function screen() : WP_Screen {
+	public function screen(): WP_Screen {
 		return get_current_screen();
 	}
 
-	public function plugins_loaded() : void {
+	public function plugins_loaded(): void {
 		$this->is_debug = WordPress::i()->is_script_debug();
 
 		$this->enqueue = Enqueue::instance( $this );
@@ -134,7 +112,7 @@ abstract class Plugin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 	}
 
-	public function plugins_preparation() : void {
+	public function plugins_preparation(): void {
 		add_action( 'admin_menu', array( $this, 'admin_menu_items' ), 1 );
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 	}
@@ -162,16 +140,16 @@ abstract class Plugin {
 		return $links;
 	}
 
-	public function admin_init() : void {
+	public function admin_init(): void {
 	}
 
-	public function after_setup_theme() : void {
+	public function after_setup_theme(): void {
 	}
 
-	public function admin_menu_items() : void {
+	public function admin_menu_items(): void {
 	}
 
-	protected function process_menu_items() : void {
+	protected function process_menu_items(): void {
 		foreach ( $this->menu_items as &$menu_item ) {
 			if ( isset( $menu_item['is_pro'] ) && $menu_item['is_pro'] ) {
 				$menu_item['title'] = ( $menu_item['short'] ?? $menu_item['title'] ) . '<strong class="dev4press-pro-badge" style="background: red; padding: 0 3px 1px; color: #fff; margin: 0 0 0 5px; font-size: 95%; border-radius: 3px;">PRO</strong>';
@@ -186,7 +164,7 @@ abstract class Plugin {
 	 *
 	 * @return string
 	 */
-	public function h( string $hook ) : string {
+	public function h( string $hook ): string {
 		return $this->plugin()->hook( $hook );
 	}
 
@@ -195,7 +173,7 @@ abstract class Plugin {
 	 *
 	 * @return string
 	 */
-	public function v() : string {
+	public function v(): string {
 		return $this->plugin_prefix . '_handler';
 	}
 
@@ -204,7 +182,7 @@ abstract class Plugin {
 	 *
 	 * @return string
 	 */
-	public function n() : string {
+	public function n(): string {
 		return $this->plugin_prefix . '_value';
 	}
 
@@ -213,11 +191,11 @@ abstract class Plugin {
 	 *
 	 * @return string
 	 */
-	public function p() : string {
+	public function p(): string {
 		return $this->plugin_prefix;
 	}
 
-	public function e() : ?Enqueue {
+	public function e(): ?Enqueue {
 		return $this->enqueue;
 	}
 
@@ -226,7 +204,7 @@ abstract class Plugin {
 	 *
 	 * @return string
 	 */
-	public function plugin_name() : string {
+	public function plugin_name(): string {
 		return $this->plugin . '/' . $this->plugin . '.php';
 	}
 
@@ -235,17 +213,17 @@ abstract class Plugin {
 	 *
 	 * @return string
 	 */
-	public function title() : string {
+	public function title(): string {
 		return $this->plugin_title;
 	}
 
-	public function admin_load_hooks() : void {
+	public function admin_load_hooks(): void {
 		foreach ( $this->page_ids as $id ) {
 			add_action( 'load-' . $id, array( $this, 'load_admin_page' ) );
 		}
 	}
 
-	public function load_admin_page() : void {
+	public function load_admin_page(): void {
 		$this->help_tab_sidebar();
 
 		do_action( $this->h( 'load_admin_page' ) );
@@ -261,7 +239,7 @@ abstract class Plugin {
 		$this->help_tab_getting_help();
 	}
 
-	public function help_tab_sidebar() : void {
+	public function help_tab_sidebar(): void {
 		$links = apply_filters(
 			$this->plugin_prefix . '_admin_help_sidebar_links',
 			array(
@@ -275,7 +253,7 @@ abstract class Plugin {
 		$this->screen()->set_help_sidebar( '<p><strong>' . $this->title() . '</strong></p><p>' . join( '<br/>', $links ) . '</p>' );
 	}
 
-	public function help_tab_getting_help() : void {
+	public function help_tab_getting_help(): void {
 		do_action( $this->h( 'admin_help_tabs_before' ), $this );
 
 		$this->screen()->add_help_tab(
@@ -302,7 +280,7 @@ abstract class Plugin {
 		do_action( $this->h( 'admin_help_tabs' ), $this );
 	}
 
-	public function install_or_update() : bool {
+	public function install_or_update(): bool {
 		if ( $this->auto_mod_install_update ) {
 			$install = $this->settings()->is_install();
 			$update  = $this->settings()->is_update();
@@ -319,11 +297,11 @@ abstract class Plugin {
 		return false;
 	}
 
-	public function svg_icon() : string {
+	public function svg_icon(): string {
 		return $this->plugin()->svg_icon;
 	}
 
-	public function global_admin_notices() : void {
+	public function global_admin_notices(): void {
 		if ( $this->settings()->is_install() ) {
 			add_action( 'admin_notices', array( $this, 'install_notice' ) );
 		}
@@ -333,7 +311,7 @@ abstract class Plugin {
 		}
 	}
 
-	public function install_notice() : void {
+	public function install_notice(): void {
 		if ( current_user_can( 'install_plugins' ) && $this->page === false ) {
 			echo '<div class="notice notice-info"><p>';
 			/* translators: Plugin installation admin notice. %s: Plugin Name. */
@@ -343,7 +321,7 @@ abstract class Plugin {
 		}
 	}
 
-	public function update_notice() : void {
+	public function update_notice(): void {
 		if ( current_user_can( 'install_plugins' ) && $this->page === false ) {
 			echo '<div class="notice notice-info is-dismissible"><p>';
 			/* translators: Plugin updated admin notice. %s: Plugin Name. */
@@ -353,7 +331,7 @@ abstract class Plugin {
 		}
 	}
 
-	public function panel_object() : object {
+	public function panel_object(): object {
 		if ( isset( $this->setup_items[ $this->panel ] ) ) {
 			return (object) $this->setup_items[ $this->panel ];
 		} else if ( isset( $this->menu_items[ $this->panel ] ) ) {
@@ -363,7 +341,7 @@ abstract class Plugin {
 		return $this->default_panel_object();
 	}
 
-	public function enqueue_scripts( $hook ) : void {
+	public function enqueue_scripts( $hook ): void {
 		$this->register_scripts_and_styles();
 
 		if ( $this->page ) {
@@ -419,20 +397,20 @@ abstract class Plugin {
 		do_action( $this->h( 'enqueue_scripts_final' ), $hook, $this );
 	}
 
-	public function admin_panel() : void {
+	public function admin_panel(): void {
 		$this->object->prepare();
 		$this->object->show();
 	}
 
-	public function lib_path() : string {
+	public function lib_path(): string {
 		return $this->path . Library::i()->base_path() . '/';
 	}
 
-	public function panels() : array {
+	public function panels(): array {
 		return $this->setup_items + $this->menu_items;
 	}
 
-	public function action_url( $action, $nonce, $args = '', $panel = '', $subpanel = '', $network = null ) : string {
+	public function action_url( $action, $nonce, $args = '', $panel = '', $subpanel = '', $network = null ): string {
 		$base = empty( $panel ) ? $this->current_url() : $this->panel_url( $panel, $subpanel, '', $network );
 		$base = add_query_arg(
 			array(
@@ -454,7 +432,7 @@ abstract class Plugin {
 		return $msg;
 	}
 
-	public function export_url( $run = 'export', $nonce = null ) : string {
+	public function export_url( $run = 'export', $nonce = null ): string {
 		$nonce = is_null( $nonce ) ? 'dev4press-plugin-' . $this->plugin_prefix : $nonce;
 
 		$url = $this->panel_url( 'tools' );
@@ -465,7 +443,7 @@ abstract class Plugin {
 		return add_query_arg( '_wpnonce', wp_create_nonce( $nonce ), $url );
 	}
 
-	public function get_post_type() : string {
+	public function get_post_type(): string {
 		$post_type = '';
 
 		if ( isset( $_GET['post_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -487,22 +465,22 @@ abstract class Plugin {
 		return $post_type;
 	}
 
-	public function getback_url( $args = array() ) : string {
+	public function getback_url( $args = array() ): string {
 		$url = $this->current_url();
 		$url = add_query_arg( $this->v(), 'getback', $url );
 
 		return add_query_arg( $args, $url );
 	}
 
-	public function is_plugin_panel() : bool {
+	public function is_plugin_panel(): bool {
 		return ! empty( $this->panel );
 	}
 
-	public function is_plugin_subpanel() : bool {
+	public function is_plugin_subpanel(): bool {
 		return ! empty( $this->subpanel );
 	}
 
-	public function is_metabox_available() : bool {
+	public function is_metabox_available(): bool {
 		return true;
 	}
 
@@ -518,7 +496,7 @@ abstract class Plugin {
 		return $status;
 	}
 
-	public function is_save_destination_primary() : bool {
+	public function is_save_destination_primary(): bool {
 		if ( $this->plugin_network && $this->is_multisite ) {
 			return is_network_admin();
 		}
@@ -526,7 +504,7 @@ abstract class Plugin {
 		return true;
 	}
 
-	public function get_menu_item_network_url_flag( $name ) : ?bool {
+	public function get_menu_item_network_url_flag( $name ): ?bool {
 		if ( ! $this->is_multisite ) {
 			return null;
 		}
@@ -552,7 +530,7 @@ abstract class Plugin {
 		return $this->menu_items[ $panel ]['cap'] ?? $this->menu_cap;
 	}
 
-	protected function screen_setup() : void {
+	protected function screen_setup(): void {
 		$this->install_or_update();
 		$this->load_post_get_back();
 
@@ -564,7 +542,7 @@ abstract class Plugin {
 		$this->subpanel = $this->object->validate_subpanel( $this->subpanel );
 	}
 
-	protected function default_panel_object() : object {
+	protected function default_panel_object(): object {
 		return (object) array(
 			'default' => true,
 			'icon'    => 'ui-cog',
@@ -573,7 +551,7 @@ abstract class Plugin {
 		);
 	}
 
-	protected function load_post_get_back() : void {
+	protected function load_post_get_back(): void {
 		if ( isset( $_POST[ $this->v() ] ) && sanitize_key( $_POST[ $this->v() ] ) === 'postback' ) { // phpcs:ignore WordPress.Security.NonceVerification
 			$this->run_postback();
 		} else if ( isset( $_GET[ $this->v() ] ) && sanitize_key( $_GET[ $this->v() ] ) === 'getback' ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -581,47 +559,47 @@ abstract class Plugin {
 		}
 	}
 
-	protected function register_scripts_and_styles() : void {
+	protected function register_scripts_and_styles(): void {
 	}
 
-	protected function extra_enqueue_scripts_plugin() : void {
+	protected function extra_enqueue_scripts_plugin(): void {
 	}
 
-	protected function extra_enqueue_scripts_widgets( $hook ) : void {
+	protected function extra_enqueue_scripts_widgets( $hook ): void {
 	}
 
-	protected function extra_enqueue_scripts_metabox( $hook ) : void {
+	protected function extra_enqueue_scripts_metabox( $hook ): void {
 	}
 
-	protected function extra_enqueue_scripts_postslist( $hook ) : void {
+	protected function extra_enqueue_scripts_postslist( $hook ): void {
 	}
 
-	protected function extra_enqueue_scripts_final( $hook ) : void {
+	protected function extra_enqueue_scripts_final( $hook ): void {
 	}
 
-	public function constructor() : void {
+	public function constructor(): void {
 	}
 
-	abstract public function main_url() : string;
+	abstract public function main_url(): string;
 
-	abstract public function current_url( $with_subpanel = true ) : string;
+	abstract public function current_url( $with_subpanel = true ): string;
 
-	abstract public function panel_url( $panel = 'dashboard', $subpanel = '', $args = '', $network = null ) : string;
+	abstract public function panel_url( $panel = 'dashboard', $subpanel = '', $args = '', $network = null ): string;
 
-	abstract public function subpanel_url( $subpanel = '', $args = '', $network = null ) : string;
+	abstract public function subpanel_url( $subpanel = '', $args = '', $network = null ): string;
 
-	abstract public function admin_menu() : void;
+	abstract public function admin_menu(): void;
 
-	abstract public function current_screen( $screen ) : void;
+	abstract public function current_screen( $screen ): void;
 
-	abstract public function run_getback() : void;
+	abstract public function run_getback(): void;
 
-	abstract public function run_postback() : void;
+	abstract public function run_postback(): void;
 
-	/** @return \Dev4Press\v57\Core\Plugins\Wizard */
+	/** @return Wizard */
 	abstract public function wizard();
 
-	/** @return \Dev4Press\v57\Core\Plugins\Core */
+	/** @return Core */
 	abstract public function plugin();
 
 	/** @return \Dev4Press\v57\Core\Plugins\Settings */
@@ -630,6 +608,6 @@ abstract class Plugin {
 	/** @return \Dev4Press\v57\Core\Plugins\Settings */
 	abstract public function settings_blog();
 
-	/** @return \Dev4Press\v57\Core\Options\Settings */
+	/** @return Settings */
 	abstract public function settings_definitions();
 }

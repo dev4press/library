@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Shared\Enqueue
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Shared;
 
@@ -70,7 +45,7 @@ class Enqueue {
 	}
 
 	/** @return Enqueue */
-	public static function init() : static {
+	public static function init(): static {
 		if ( is_null( self::$_current_instance ) ) {
 			self::$_current_instance = new Enqueue();
 		}
@@ -79,11 +54,11 @@ class Enqueue {
 	}
 
 	/** @return Enqueue */
-	public static function i() : static {
+	public static function i(): static {
 		return self::init();
 	}
 
-	public function prefix() : string {
+	public function prefix(): string {
 		return $this->_enqueue_prefix;
 	}
 
@@ -93,7 +68,7 @@ class Enqueue {
 	}
 
 	/** @deprecated 5.6.0 To be removed in 5.7.0. */
-	public function locale_js_code( $script ) : bool|string {
+	public function locale_js_code( $script ): bool|string {
 		$locale = $this->locale();
 
 		if ( ! empty( $locale ) && isset( $this->_libraries['js'][ $script ]['locales'] ) ) {
@@ -112,7 +87,7 @@ class Enqueue {
 		return $this->_locales[ $script ] ?? false;
 	}
 
-	public function start() : void {
+	public function start(): void {
 		$this->_rtl   = is_rtl();
 		$this->_debug = WordPress::i()->is_script_debug();
 
@@ -126,11 +101,11 @@ class Enqueue {
 		$this->register_scripts();
 	}
 
-	public function add_css( $name, $args = array() ) : void {
+	public function add_css( $name, $args = array() ): void {
 		$this->_libraries['css'][ $name ] = $args;
 	}
 
-	public function add_js( $name, $args = array() ) : void {
+	public function add_js( $name, $args = array() ): void {
 		$this->_libraries['js'][ $name ] = $args;
 	}
 
@@ -142,15 +117,15 @@ class Enqueue {
 		return $this->_locales[ $name ] ?? '';
 	}
 
-	public function is_rtl() : bool {
+	public function is_rtl(): bool {
 		return $this->_rtl;
 	}
 
-	public function is_debug() : bool {
+	public function is_debug(): bool {
 		return $this->_debug;
 	}
 
-	public function register_styles() : void {
+	public function register_styles(): void {
 		foreach ( $this->_libraries['css'] as $name => $args ) {
 			$code = $args['lib'] ? $this->_enqueue_prefix . $name : $name;
 			$req  = $args['req'] ?? array();
@@ -171,7 +146,7 @@ class Enqueue {
 		}
 	}
 
-	public function register_scripts() : void {
+	public function register_scripts(): void {
 		foreach ( $this->_libraries['js'] as $name => $args ) {
 			$code   = $args['lib'] ? $this->_enqueue_prefix . $name : $name;
 			$req    = $args['req'] ?? array();
@@ -206,7 +181,7 @@ class Enqueue {
 		return $handle;
 	}
 
-	private function url( $obj ) : string {
+	private function url( $obj ): string {
 		$min = $obj['min'] ?? false;
 		$lib = $obj['lib'] ?? false;
 		$src = 'resources/dist/';

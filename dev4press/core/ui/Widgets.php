@@ -1,32 +1,8 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\UI\Widgets
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\UI;
 
+use Dev4Press\v57\Core\Admin\Submenu\Plugin;
 use Dev4Press\v57\Library;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -34,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class Widgets {
-	/** @var \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|\Dev4Press\v57\Core\Admin\Submenu\Plugin */
+	/** @var \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|Plugin */
 	private $_admin;
 
 	public function __construct( $admin ) {
@@ -56,15 +32,15 @@ final class Widgets {
 		return $this->_admin;
 	}
 
-	public function forms_path_library() : string {
+	public function forms_path_library(): string {
 		return $this->a()->path . Library::i()->base_path() . '/forms/';
 	}
 
-	public function forms_path_plugin() : string {
+	public function forms_path_plugin(): string {
 		return $this->a()->path . 'forms/widgets/';
 	}
 
-	public function find( $name, $fallback = 'fallback.php' ) : string {
+	public function find( $name, $fallback = 'fallback.php' ): string {
 		if ( file_exists( $this->forms_path_plugin() . $name ) ) {
 			return $this->forms_path_plugin() . $name;
 		} else {

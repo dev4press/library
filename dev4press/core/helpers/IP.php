@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Helpers\IP
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Helpers;
 
@@ -72,7 +47,7 @@ class IP {
 		'2c0f:f248::/32',
 	);
 
-	public static function is_v4( string $ip ) : bool {
+	public static function is_v4( string $ip ): bool {
 		if ( preg_match( '/^[0-9.]+$/', $ip ) !== 1 ) {
 			return false;
 		}
@@ -80,7 +55,7 @@ class IP {
 		return filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) === $ip;
 	}
 
-	public static function is_v6( string $ip ) : bool {
+	public static function is_v6( string $ip ): bool {
 		if ( strlen( $ip ) > 45 ) {
 			if ( preg_match( '/^[0-9a-fA-F:]+$/', $ip ) !== 1 ) {
 				return false;
@@ -90,11 +65,11 @@ class IP {
 		return filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) === $ip;
 	}
 
-	public static function is_in_range( string $ip, string $range ) : bool {
+	public static function is_in_range( string $ip, string $range ): bool {
 		return self::is_v6( $ip ) ? self::is_ipv6_in_range( $ip, $range ) : self::is_ipv4_in_range( $ip, $range );
 	}
 
-	public static function is_ipv4_in_range( string $ip, string $range ) : bool {
+	public static function is_ipv4_in_range( string $ip, string $range ): bool {
 		if ( str_contains( $range, '/' ) ) {
 			list( $subnet, $mask ) = explode( '/', $range, 2 );
 
@@ -133,7 +108,7 @@ class IP {
 		return false;
 	}
 
-	public static function is_ipv6_in_range( string $ip, string $range ) : bool {
+	public static function is_ipv6_in_range( string $ip, string $range ): bool {
 		if ( ! str_contains( $range, '/' ) ) {
 			return $ip === $range;
 		}
@@ -166,7 +141,7 @@ class IP {
 		return ( $ip_bin & $mask_bin ) === ( $subnet_bin & $mask_bin );
 	}
 
-	public static function full_ip( string $ip ) : string {
+	public static function full_ip( string $ip ): string {
 		if ( self::is_v4( $ip ) ) {
 			return $ip;
 		} else if ( self::is_v6( $ip ) ) {
@@ -182,7 +157,7 @@ class IP {
 		return '';
 	}
 
-	public static function is_private( string $ip = null ) : bool {
+	public static function is_private( string $ip = null ): bool {
 		if ( is_null( $ip ) ) {
 			$ip = self::visitor();
 		}
@@ -204,7 +179,7 @@ class IP {
 		return false;
 	}
 
-	public static function is_private_regex( string $ip = null ) : bool {
+	public static function is_private_regex( string $ip = null ): bool {
 		if ( preg_match( '/^((127\.)|(192\.168\.)|(10\.)|(172\.1[6-9]\.)|(172\.2[0-9]\.)|(172\.3[0-1]\.)|(::1)|(fe80::))/', $ip ) ) {
 			return true;
 		}
@@ -212,7 +187,7 @@ class IP {
 		return false;
 	}
 
-	public static function is_cloudflare( string $ip = null ) : bool {
+	public static function is_cloudflare( string $ip = null ): bool {
 		if ( is_null( $ip ) ) {
 			if ( isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
 				$ip = $_SERVER['REMOTE_ADDR'] ?? '';
@@ -248,7 +223,7 @@ class IP {
 		return false;
 	}
 
-	public static function is_loopback( string $ip ) : bool {
+	public static function is_loopback( string $ip ): bool {
 		if ( $ip === '127.0.0.1' || $ip === '::1' ) {
 			return true;
 		}
@@ -269,7 +244,7 @@ class IP {
 		return false;
 	}
 
-	public static function server() : string {
+	public static function server(): string {
 		if ( ! isset( $_SERVER['SERVER_ADDR'] ) ) {
 			return '';
 		}
@@ -283,7 +258,7 @@ class IP {
 		return (string) $ip;
 	}
 
-	public static function visitor( bool $forwarded = true, bool $standard = true ) : string {
+	public static function visitor( bool $forwarded = true, bool $standard = true ): string {
 		$ip = false;
 
 		if ( self::is_cloudflare() ) {
@@ -333,7 +308,7 @@ class IP {
 		return false;
 	}
 
-	public static function validate_range( string $ip ) : bool|string {
+	public static function validate_range( string $ip ): bool|string {
 		list( $addr, $mask ) = explode( '/', $ip, 2 );
 
 		$addr = trim( $addr );
@@ -380,13 +355,13 @@ class IP {
 		return false;
 	}
 
-	public static function cleanup( string $ip ) : string {
+	public static function cleanup( string $ip ): string {
 		$ip = self::validate( $ip );
 
 		return $ip === false ? '' : $ip;
 	}
 
-	public static function random_ipv4() : string {
+	public static function random_ipv4(): string {
 		return wp_rand( 0, 255 ) . '.' . wp_rand( 0, 255 ) . '.' . wp_rand( 0, 255 ) . '.' . wp_rand( 0, 255 );
 	}
 
@@ -444,7 +419,7 @@ class IP {
 		return false;
 	}
 
-	public static function get_all_ips( bool $cloudflare = true, bool $remote = true, bool $server = true, bool $forwarded = true, bool $nonstandard = true ) : array {
+	public static function get_all_ips( bool $cloudflare = true, bool $remote = true, bool $server = true, bool $forwarded = true, bool $nonstandard = true ): array {
 		$results = array();
 		$headers = array();
 
@@ -507,7 +482,7 @@ class IP {
 		return $results;
 	}
 
-	public static function get_ip_without_port( string $ip ) : string {
+	public static function get_ip_without_port( string $ip ): string {
 		$ip = trim( $ip );
 
 		if ( str_starts_with( $ip, '[' ) ) {

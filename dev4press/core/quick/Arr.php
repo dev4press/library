@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Quick\Arr
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Quick;
 
@@ -41,7 +16,7 @@ class Arr {
 	 *
 	 * @return bool True if the input is an associative array, false otherwise.
 	 */
-	public static function is_associative( array $input ) : bool {
+	public static function is_associative( array $input ): bool {
 		return ( 0 !== count( array_diff_key( $input, array_keys( array_keys( $input ) ) ) ) || count( $input ) == 0 );
 	}
 
@@ -55,7 +30,7 @@ class Arr {
 	 *
 	 * @return string Concatenated HTML attribute string.
 	 */
-	public static function to_html_attributes( array $input ) : string {
+	public static function to_html_attributes( array $input ): string {
 		$list = array();
 
 		foreach ( $input as $item => $value ) {
@@ -74,13 +49,13 @@ class Arr {
 	 *
 	 * If the input is not a non-empty array, an empty array is returned.
 	 *
-	 * @param array $input         Array to filter.
-	 * @param mixed $val           Value to remove.
-	 * @param bool  $preserve_keys Whether to preserve the original array keys.
+	 * @param array $input Array to filter.
+	 * @param mixed $val Value to remove.
+	 * @param bool $preserve_keys Whether to preserve the original array keys.
 	 *
 	 * @return array Filtered array with the matching value removed.
 	 */
-	public static function remove_by_value( array $input, mixed $val, bool $preserve_keys = true ) : array {
+	public static function remove_by_value( array $input, mixed $val, bool $preserve_keys = true ): array {
 		if ( empty( $input ) ) {
 			return array();
 		}
@@ -97,7 +72,7 @@ class Arr {
 	 *
 	 * @return array<string, string> Array of CSS unit identifiers mapped to themselves.
 	 */
-	public static function get_css_size_units() : array {
+	public static function get_css_size_units(): array {
 		return array(
 			// Absolute Lengths
 			"px"    => "px",
@@ -172,14 +147,14 @@ class Arr {
 	 *
 	 * If the target key is missing, the new array is appended when enabled.
 	 *
-	 * @param array  $array             Original array.
-	 * @param string $key               Key to insert before.
-	 * @param array  $new               Array to insert.
-	 * @param bool   $append_if_missing Whether to append the new array if the key is not found.
+	 * @param array $array Original array.
+	 * @param string $key Key to insert before.
+	 * @param array $new Array to insert.
+	 * @param bool $append_if_missing Whether to append the new array if the key is not found.
 	 *
 	 * @return array Resulting array with the new values inserted.
 	 */
-	public static function insert_before( array $array, string $key, array $new, bool $append_if_missing = true ) : array {
+	public static function insert_before( array $array, string $key, array $new, bool $append_if_missing = true ): array {
 		$keys = array_keys( $array );
 		$pos  = array_search( $key, $keys, true );
 

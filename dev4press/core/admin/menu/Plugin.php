@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Admin\Menu\Plugin
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Admin\Menu;
 
@@ -37,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 abstract class Plugin extends BasePlugin {
 	public string $variant = 'menu';
 
-	public function main_url( $network = null ) : string {
+	public function main_url( $network = null ): string {
 		$path = 'admin.php?page=' . $this->plugin . '-dashboard';
 
 		if ( is_null( $network ) ) {
@@ -51,7 +26,7 @@ abstract class Plugin extends BasePlugin {
 		}
 	}
 
-	public function current_url( $with_subpanel = true ) : string {
+	public function current_url( $with_subpanel = true ): string {
 		$page = 'admin.php?page=' . $this->plugin . '-' . $this->panel;
 
 		if ( $with_subpanel && isset( $this->subpanel ) && $this->subpanel !== false && $this->subpanel != '' ) {
@@ -61,11 +36,11 @@ abstract class Plugin extends BasePlugin {
 		return self_admin_url( $page );
 	}
 
-	public function subpanel_url( $subpanel = '', $args = '', $network = null ) : string {
+	public function subpanel_url( $subpanel = '', $args = '', $network = null ): string {
 		return $this->panel_url( '', $subpanel, $args, $network );
 	}
 
-	public function panel_url( $panel = 'dashboard', $subpanel = '', $args = '', $network = null ) : string {
+	public function panel_url( $panel = 'dashboard', $subpanel = '', $args = '', $network = null ): string {
 		$panel = empty( $panel ) ? $this->panel : $panel;
 		$url   = 'admin.php?page=' . $this->plugin . '-' . $panel;
 
@@ -88,7 +63,7 @@ abstract class Plugin extends BasePlugin {
 		}
 	}
 
-	public function admin_menu() : void {
+	public function admin_menu(): void {
 		if ( $this->is_multisite && ! is_network_admin() ) {
 			if ( apply_filters( $this->h( 'hide_blog_admin' ), false, get_current_blog_id() ) ) {
 				return;
@@ -130,7 +105,7 @@ abstract class Plugin extends BasePlugin {
 		$this->admin_load_hooks();
 	}
 
-	public function current_screen( $screen ) : void {
+	public function current_screen( $screen ): void {
 		$this->screen_id = $screen->id;
 
 		$parts = explode( '_page_', $this->screen_id, 2 );

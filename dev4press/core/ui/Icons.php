@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\UI\Icons
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\UI;
 
@@ -401,11 +376,11 @@ final class Icons {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : Icons {
+	public static function instance(): Icons {
 		return Icons::i();
 	}
 
-	public static function i() : Icons {
+	public static function i(): Icons {
 		static $instance = false;
 
 		if ( $instance === false ) {
@@ -415,11 +390,11 @@ final class Icons {
 		return $instance;
 	}
 
-	public function icons_list() : array {
+	public function icons_list(): array {
 		return $this->icons;
 	}
 
-	public function icon_class( $name, $args = array() ) : array {
+	public function icon_class( $name, $args = array() ): array {
 		$defaults = array(
 			'size'   => false,
 			'pull'   => false,
@@ -453,7 +428,7 @@ final class Icons {
 		return $classes;
 	}
 
-	public function icon( $name, $tag = 'i', $args = array(), $attr = array() ) : string {
+	public function icon( $name, $tag = 'i', $args = array(), $attr = array() ): string {
 		$render     = '';
 		$properties = array();
 		$classes    = $this->icon_class( $name, $args );
@@ -486,7 +461,7 @@ final class Icons {
 		return $render;
 	}
 
-	public function icons( $list = false, $tag = 'i', $args = array(), $attr = array() ) : array {
+	public function icons( $list = false, $tag = 'i', $args = array(), $attr = array() ): array {
 		$out  = array();
 		$list = $list === false ? $this->icons : $list;
 

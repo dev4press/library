@@ -1,32 +1,8 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\UI\Enqueue
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\UI;
 
+use Dev4Press\v57\Core\Admin\Submenu\Plugin;
 use Dev4Press\v57\Core\Shared\Resources;
 use Dev4Press\v57\Library;
 use Dev4Press\v57\WordPress;
@@ -52,11 +28,11 @@ final class Enqueue {
 		'css' => array(),
 	);
 
-	/** @var \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|\Dev4Press\v57\Core\Admin\Submenu\Plugin */
+	/** @var \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|Plugin */
 	private $_admin;
 
 	/**
-	 * @param $admin \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|\Dev4Press\v57\Core\Admin\Submenu\Plugin
+	 * @param $admin \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|Plugin
 	 */
 	public function __construct( $admin ) {
 		$this->_libraries['js']  = Resources::i()->ui_js() + Resources::i()->shared_js();
@@ -71,15 +47,15 @@ final class Enqueue {
 	}
 
 	/**
-	 * @param $admin \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|\Dev4Press\v57\Core\Admin\Submenu\Plugin
+	 * @param $admin \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|Plugin
 	 *
 	 * @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0.
 	 */
-	public static function instance( $admin ) : self {
+	public static function instance( $admin ): self {
 		return self::i( $admin );
 	}
 
-	public static function i( $admin ) : self {
+	public static function i( $admin ): self {
 		static $_d4p_lib_loader = array();
 
 		$base = $admin->plugin;
@@ -91,38 +67,38 @@ final class Enqueue {
 		return $_d4p_lib_loader[ $base ];
 	}
 
-	public function is_rtl() : bool {
+	public function is_rtl(): bool {
 		return $this->_rtl;
 	}
 
-	public function is_debug() : bool {
+	public function is_debug(): bool {
 		return $this->_debug;
 	}
 
-	public function start() : void {
+	public function start(): void {
 		$this->_rtl   = is_rtl();
 		$this->_debug = WordPress::i()->is_script_debug();
 	}
 
-	public function register( $type, $name, $args = array() ) : Enqueue {
+	public function register( $type, $name, $args = array() ): Enqueue {
 		$this->_libraries[ $type ][ $name ] = $args;
 
 		return $this;
 	}
 
-	public function js( $name ) : Enqueue {
+	public function js( $name ): Enqueue {
 		$this->add( 'js', $name );
 
 		return $this;
 	}
 
-	public function css( $name ) : Enqueue {
+	public function css( $name ): Enqueue {
 		$this->add( 'css', $name );
 
 		return $this;
 	}
 
-	public function wp( $includes ) : Enqueue {
+	public function wp( $includes ): Enqueue {
 		$default  = $includes === true;
 		$defaults = array(
 			'dialog'       => $default,
@@ -157,7 +133,7 @@ final class Enqueue {
 		return $this;
 	}
 
-	public function prefix() : string {
+	public function prefix(): string {
 		return $this->_enqueue_prefix;
 	}
 
@@ -181,7 +157,7 @@ final class Enqueue {
 		return false;
 	}
 
-	private function add( $type, $name ) : void {
+	private function add( $type, $name ): void {
 		if ( isset( $this->_libraries[ $type ][ $name ] ) ) {
 			if ( ! $this->is_added( $type, $name ) ) {
 				$obj = $this->_libraries[ $type ][ $name ];
@@ -224,7 +200,7 @@ final class Enqueue {
 		}
 	}
 
-	private function url( $obj ) : string {
+	private function url( $obj ): string {
 		$base   = $this->_url;
 		$lib    = $obj['lib'] ?? false;
 		$min    = $obj['min'] ?? false;
@@ -254,11 +230,11 @@ final class Enqueue {
 		return $base . $path;
 	}
 
-	private function is_added( $type, $name ) : bool {
+	private function is_added( $type, $name ): bool {
 		return in_array( $name, $this->_loaded[ $type ] );
 	}
 
-	private function enqueue( $type, $handle, $url, $req, $version, $footer = true ) : void {
+	private function enqueue( $type, $handle, $url, $req, $version, $footer = true ): void {
 		if ( $type == 'js' ) {
 			wp_enqueue_script( $handle, $url, $req, $version, $footer );
 		} else if ( $type == 'css' ) {
@@ -266,7 +242,7 @@ final class Enqueue {
 		}
 	}
 
-	private function localize_dialogs() : void {
+	private function localize_dialogs(): void {
 		wp_localize_script(
 			$this->prefix() . 'dialogs',
 			'd4plib_admin_dialogs',
@@ -301,7 +277,7 @@ final class Enqueue {
 		);
 	}
 
-	private function localize_admin() : void {
+	private function localize_admin(): void {
 		wp_localize_script(
 			$this->prefix() . 'admin',
 			'd4plib_admin_data',
@@ -325,7 +301,7 @@ final class Enqueue {
 		);
 	}
 
-	private function localize_meta() : void {
+	private function localize_meta(): void {
 		wp_localize_script(
 			$this->prefix() . 'meta',
 			'd4plib_meta_data',
@@ -333,7 +309,7 @@ final class Enqueue {
 		);
 	}
 
-	private function localize_media() : void {
+	private function localize_media(): void {
 		wp_localize_script(
 			$this->prefix() . 'media',
 			'd4plib_media_data',
@@ -354,7 +330,7 @@ final class Enqueue {
 		);
 	}
 
-	private function localize_shared_args() : array {
+	private function localize_shared_args(): array {
 		return array(
 			'lib' => array(),
 			'ui'  => array(

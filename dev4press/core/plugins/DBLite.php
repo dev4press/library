@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Plugins\DB
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Plugins;
 
@@ -53,17 +28,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @property string blog_versions
  * @property string base_prefix
  * @property string prefix
- * @property int    blogid
- * @property int    insert_id
- * @property int    rows_affected
- * @property int    num_rows
- * @property int    num_queries
- * @property array  queries
+ * @property int blogid
+ * @property int insert_id
+ * @property int rows_affected
+ * @property int num_rows
+ * @property int num_queries
+ * @property array queries
  * @property string last_query
  * @property string last_error
- * @property bool   show_errors
- * @property bool   suppress_errors
- * @property float  time_start
+ * @property bool show_errors
+ * @property bool suppress_errors
+ * @property float time_start
  * @method string                 get_blog_prefix( $blog_id = null )
  * @method string|void            prepare( $query, ...$args )
  * @method int|bool               query( $query )
@@ -100,11 +75,11 @@ abstract class DBLite {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : static {
+	public static function instance(): static {
 		return static::i();
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $instance = array();
 
 		if ( ! isset( $instance[ static::class ] ) ) {
@@ -141,7 +116,7 @@ abstract class DBLite {
 	 *
 	 * @global wpdb $wpdb
 	 */
-	public function wpdb() : wpdb {
+	public function wpdb(): wpdb {
 		global $wpdb;
 
 		return $wpdb;
@@ -157,11 +132,11 @@ abstract class DBLite {
 		return empty( $table ) ? $name : $table;
 	}
 
-	public function clean_ids_list( $ids ) : array {
+	public function clean_ids_list( $ids ): array {
 		return Sanitize::ids_list( $ids );
 	}
 
-	public function prepare_in_list( array $items, string $mod = '%s' ) : ?string {
+	public function prepare_in_list( array $items, string $mod = '%s' ): ?string {
 		if ( empty( $items ) ) {
 			return '';
 		}
@@ -171,7 +146,7 @@ abstract class DBLite {
 		return $this->prepare( join( ', ', $replace ), $items );
 	}
 
-	public function build_query( array $sql, bool $calc_found_rows = true ) : string {
+	public function build_query( array $sql, bool $calc_found_rows = true ): string {
 		$defaults = array(
 			'select' => array(),
 			'from'   => array(),
@@ -206,7 +181,7 @@ abstract class DBLite {
 		return $_build;
 	}
 
-	public function get_ids( string $sql, string $key, bool $filter = true ) : array {
+	public function get_ids( string $sql, string $key, bool $filter = true ): array {
 		$raw = $this->get_results( $sql );
 		$raw = $this->pluck( $raw, $key );
 		$raw = array_map( 'absint', $raw );
@@ -218,7 +193,7 @@ abstract class DBLite {
 		return $raw;
 	}
 
-	public function get_table_rows_count( string $table ) : int {
+	public function get_table_rows_count( string $table ): int {
 		$sql = "SELECT COUNT(*) FROM " . $table;
 
 		return absint( $this->get_var( $sql ) );
@@ -232,7 +207,7 @@ abstract class DBLite {
 		return $_value;
 	}
 
-	public function run_and_index( string $query, string $field, string $output = OBJECT ) : array {
+	public function run_and_index( string $query, string $field, string $output = OBJECT ): array {
 		$raw = $this->get_results( $query, $output );
 
 		$_value = $this->index( $raw, $field );
@@ -242,7 +217,7 @@ abstract class DBLite {
 		return $_value;
 	}
 
-	public function get_number_int( string $query, int $default = 0 ) : int {
+	public function get_number_int( string $query, int $default = 0 ): int {
 		$_value = $this->get_var( $query );
 
 		return is_null( $_value ) ? $default : absint( $_value );
@@ -260,7 +235,7 @@ abstract class DBLite {
 		return $this->query( $sql );
 	}
 
-	public function insert_meta_data( string $table, string $column, int $id, array $meta, bool $skip_empty_values = false, bool $json_serialization = false ) : void {
+	public function insert_meta_data( string $table, string $column, int $id, array $meta, bool $skip_empty_values = false, bool $json_serialization = false ): void {
 		foreach ( $meta as $key => $value ) {
 			if ( is_array( $value ) || is_object( $value ) ) {
 				$insert = $json_serialization ? wp_json_encode( $value ) : maybe_serialize( $value );
@@ -287,11 +262,11 @@ abstract class DBLite {
 		}
 	}
 
-	public function pluck( $list, $field, $index_key = null ) : array {
+	public function pluck( $list, $field, $index_key = null ): array {
 		return wp_list_pluck( $list, $field, $index_key );
 	}
 
-	public function index( $list, $field, bool $is_integer = true ) : array {
+	public function index( $list, $field, bool $is_integer = true ): array {
 		$new = array();
 
 		foreach ( $list as $item ) {
@@ -307,39 +282,39 @@ abstract class DBLite {
 		return $new;
 	}
 
-	public function mysqli() : bool {
+	public function mysqli(): bool {
 		return $this->use_mysqli;
 	}
 
-	public function prefix() : string {
+	public function prefix(): string {
 		return $this->wpdb()->prefix;
 	}
 
-	public function base_prefix() : string {
+	public function base_prefix(): string {
 		return $this->wpdb()->base_prefix;
 	}
 
-	public function rows_affected() : int {
+	public function rows_affected(): int {
 		return $this->wpdb()->rows_affected;
 	}
 
-	public function blog_id() : int {
+	public function blog_id(): int {
 		return $this->wpdb()->blogid;
 	}
 
-	public function get_insert_id() : int {
+	public function get_insert_id(): int {
 		return $this->wpdb()->insert_id;
 	}
 
-	public function get_found_rows() : int {
+	public function get_found_rows(): int {
 		return absint( $this->get_var( 'SELECT FOUND_ROWS()' ) );
 	}
 
-	public function save_queries() : bool {
+	public function save_queries(): bool {
 		return defined( 'SAVEQUERIES' ) && SAVEQUERIES;
 	}
 
-	public function enable_save_queries() : bool {
+	public function enable_save_queries(): bool {
 		if ( ! defined( 'SAVEQUERIES' ) ) {
 			define( 'SAVEQUERIES', true );
 
@@ -349,7 +324,7 @@ abstract class DBLite {
 		return SAVEQUERIES === true;
 	}
 
-	public function log_get_queries() : array {
+	public function log_get_queries(): array {
 		return self::$_queries_log;
 	}
 
@@ -374,15 +349,15 @@ abstract class DBLite {
 		return false;
 	}
 
-	public function timestamp( $gmt = true ) : int|string {
+	public function timestamp( $gmt = true ): int|string {
 		return current_time( 'timestamp', $gmt );
 	}
 
-	public function datetime( $gmt = true ) : int|string {
+	public function datetime( $gmt = true ): int|string {
 		return current_time( 'mysql', $gmt );
 	}
 
-	public function check_table( string $name ) : string {
+	public function check_table( string $name ): string {
 		$row = $this->get_row( 'CHECK TABLE `' . $name . '`' );
 
 		if ( ! is_null( $row ) ) {
@@ -396,7 +371,7 @@ abstract class DBLite {
 		return $this->get_results( 'ANALYZE TABLE `' . $name . '`' );
 	}
 
-	public function alter_table_force( string $name ) : array {
+	public function alter_table_force( string $name ): array {
 		$this->get_results( 'ALTER TABLE `' . $name . '` FORCE' );
 
 		return array(
@@ -432,7 +407,7 @@ abstract class DBLite {
 		return $var;
 	}
 
-	protected function _copy_logged_query() : void {
+	protected function _copy_logged_query(): void {
 		if ( $this->save_queries() ) {
 			$id = count( $this->wpdb()->queries ) - 1;
 

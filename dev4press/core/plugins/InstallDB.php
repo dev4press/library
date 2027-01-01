@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Plugins\InstallDB
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Plugins;
 
@@ -44,11 +19,11 @@ abstract class InstallDB {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : static {
+	public static function instance(): static {
 		return static::i();
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $instance = array();
 
 		if ( ! isset( $instance[ static::class ] ) ) {
@@ -58,7 +33,7 @@ abstract class InstallDB {
 		return $instance[ static::class ];
 	}
 
-	public function install() : array {
+	public function install(): array {
 		$query   = '';
 		$collate = $this->collate();
 
@@ -71,7 +46,7 @@ abstract class InstallDB {
 		return $this->delta( $query );
 	}
 
-	public function check() : array {
+	public function check(): array {
 		$result = array();
 
 		foreach ( $this->tables as $obj ) {
@@ -102,23 +77,23 @@ abstract class InstallDB {
 		return $result;
 	}
 
-	public function truncate() : void {
+	public function truncate(): void {
 		foreach ( $this->tables as $obj ) {
 			$this->wpdb()->query( 'TRUNCATE TABLE ' . $this->table( $obj ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		}
 	}
 
-	public function drop() : void {
+	public function drop(): void {
 		foreach ( $this->tables as $obj ) {
 			$this->wpdb()->query( 'DROP TABLE IF EXISTS ' . $this->table( $obj ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		}
 	}
 
-	public function current_version() : int {
+	public function current_version(): int {
 		return $this->version;
 	}
 
-	private function delta( $query ) : array {
+	private function delta( $query ): array {
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		/** HOOK: `dev4press_v57_install_db_delta` */
@@ -130,19 +105,19 @@ abstract class InstallDB {
 		return dbDelta( $query );
 	}
 
-	protected function table( $obj ) : string {
+	protected function table( $obj ): string {
 		return $this->prefix_wpdb( $obj['scope'] ) . $this->prefix_plugin() . $obj['name'];
 	}
 
-	protected function prefix_plugin() : string {
+	protected function prefix_plugin(): string {
 		return empty( $this->prefix ) ? '' : $this->prefix . '_';
 	}
 
-	protected function prefix_wpdb( $scope = 'blog' ) : string {
+	protected function prefix_wpdb( $scope = 'blog' ): string {
 		return $scope == 'network' ? $this->wpdb()->base_prefix : $this->wpdb()->prefix;
 	}
 
-	protected function collate() : string {
+	protected function collate(): string {
 		$charset_collate = '';
 
 		if ( ! empty( $this->wpdb()->charset ) ) {
@@ -156,7 +131,7 @@ abstract class InstallDB {
 		return $charset_collate;
 	}
 
-	protected function wpdb() : wpdb {
+	protected function wpdb(): wpdb {
 		global $wpdb;
 
 		return $wpdb;

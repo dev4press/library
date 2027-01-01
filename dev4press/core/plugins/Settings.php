@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Plugins\Settings
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Plugins;
 
@@ -57,7 +32,7 @@ abstract class Settings {
 		$this->constructor();
 	}
 
-	public static function instance() : static {
+	public static function instance(): static {
 		static $instance = array();
 
 		if ( ! isset( $instance[ static::class ] ) ) {
@@ -67,7 +42,7 @@ abstract class Settings {
 		return $instance[ static::class ];
 	}
 
-	public function i() : Information {
+	public function i(): Information {
 		return $this->info;
 	}
 
@@ -77,11 +52,11 @@ abstract class Settings {
 		return $this->get( $get[1], $get[0] );
 	}
 
-	public function hook( string $name, bool $with_scope = false ) : string {
+	public function hook( string $name, bool $with_scope = false ): string {
 		return $with_scope ? $this->base . '_' . $this->scope . '_' . $name : $this->base . '_' . $name;
 	}
 
-	public function init() : void {
+	public function init(): void {
 		if ( $this->scope == 'network' ) {
 			if ( is_multisite() ) {
 				$this->_force_load_sitemeta();
@@ -137,7 +112,7 @@ abstract class Settings {
 		return $this->settings[ $group ] ?? null;
 	}
 
-	public function exists( string $name, string $group = 'settings' ) : bool {
+	public function exists( string $name, string $group = 'settings' ): bool {
 		if ( isset( $this->current[ $group ][ $name ] ) ) {
 			return true;
 		} else if ( isset( $this->settings[ $group ][ $name ] ) ) {
@@ -147,15 +122,15 @@ abstract class Settings {
 		}
 	}
 
-	public function storage_get( string $name, bool $get_defaults = false ) : array {
+	public function storage_get( string $name, bool $get_defaults = false ): array {
 		return $this->prefix_get( $name . '__', 'storage', $get_defaults );
 	}
 
-	public function feature_get( string $name, bool $get_defaults = false ) : array {
+	public function feature_get( string $name, bool $get_defaults = false ): array {
 		return $this->prefix_get( $name . '__', 'features', $get_defaults );
 	}
 
-	public function prefix_get( string $prefix, string $group = 'settings', bool $get_defaults = false ) : array {
+	public function prefix_get( string $prefix, string $group = 'settings', bool $get_defaults = false ): array {
 		$settings = array_merge( array_keys( $this->settings[ $group ] ), array_keys( $this->current[ $group ] ) );
 
 		$results = array();
@@ -182,15 +157,15 @@ abstract class Settings {
 		return wp_parse_args( $current, $default );
 	}
 
-	public function register_group( string $group ) : void {
+	public function register_group( string $group ): void {
 		$this->settings[ $group ] = array();
 	}
 
-	public function register( string $group, string $name, mixed $value ) : void {
+	public function register( string $group, string $name, mixed $value ): void {
 		$this->settings[ $group ][ $name ] = $value;
 	}
 
-	public function register_bulk( string $group, array $values, string $prefix = '' ) : void {
+	public function register_bulk( string $group, array $values, string $prefix = '' ): void {
 		foreach ( $values as $name => $value ) {
 			$this->settings[ $group ][ $prefix . $name ] = $value;
 		}
@@ -208,7 +183,7 @@ abstract class Settings {
 		return apply_filters( $this->base . '_' . $this->scope . '_settings_get', $this->raw_get( $name, $group, $default ), $name, $group );
 	}
 
-	public function set( string $name, mixed $value, string $group = 'settings', bool $save = false, bool $silent = false ) : void {
+	public function set( string $name, mixed $value, string $group = 'settings', bool $save = false, bool $silent = false ): void {
 		$old = $this->current[ $group ][ $name ] ?? null;
 
 		$this->current[ $group ][ $name ] = $value;
@@ -231,7 +206,7 @@ abstract class Settings {
 		}
 	}
 
-	public function set_group( string $group, array $values, bool $save = false ) : void {
+	public function set_group( string $group, array $values, bool $save = false ): void {
 		$this->current[ $group ] = $values;
 
 		if ( $save ) {
@@ -239,7 +214,7 @@ abstract class Settings {
 		}
 	}
 
-	public function bulk( array $values, string $group = 'settings', bool $save = false, bool $silent = false, string $prefix = '' ) : void {
+	public function bulk( array $values, string $group = 'settings', bool $save = false, bool $silent = false, string $prefix = '' ): void {
 		foreach ( $values as $name => $value ) {
 			$this->set( $prefix . $name, $value, $group, false, true );
 		}
@@ -249,7 +224,7 @@ abstract class Settings {
 		}
 	}
 
-	public function save( string $group, bool $silent = false ) : void {
+	public function save( string $group, bool $silent = false ): void {
 		$this->_settings_update( $group, $this->current[ $group ] );
 
 		if ( ! $silent ) {
@@ -257,21 +232,21 @@ abstract class Settings {
 		}
 	}
 
-	public function is_install() : bool {
+	public function is_install(): bool {
 		return (bool) $this->get( 'install', 'info' );
 	}
 
-	public function is_update() : bool {
+	public function is_update(): bool {
 		return (bool) $this->get( 'update', 'info' );
 	}
 
-	public function mark_for_update() : void {
+	public function mark_for_update(): void {
 		$this->current['info']['update'] = true;
 
 		$this->save( 'info' );
 	}
 
-	public function remove_by_prefix( string $prefix, string $group, bool $save = true, bool $silent = false ) : void {
+	public function remove_by_prefix( string $prefix, string $group, bool $save = true, bool $silent = false ): void {
 		$keys = array_keys( $this->current[ $group ] );
 
 		foreach ( $keys as $key ) {
@@ -285,7 +260,7 @@ abstract class Settings {
 		}
 	}
 
-	public function remove_plugin_settings() : void {
+	public function remove_plugin_settings(): void {
 		$this->_settings_delete( 'info' );
 
 		foreach ( $this->_groups() as $group ) {
@@ -293,11 +268,11 @@ abstract class Settings {
 		}
 	}
 
-	public function remove_plugin_settings_by_group( string $group ) : void {
+	public function remove_plugin_settings_by_group( string $group ): void {
 		$this->_settings_delete( $group );
 	}
 
-	public function import_from_object( object|array $import, array $list = array(), bool $silent = false ) : void {
+	public function import_from_object( object|array $import, array $list = array(), bool $silent = false ): void {
 		if ( empty( $list ) ) {
 			$list = $this->_groups();
 		}
@@ -313,7 +288,7 @@ abstract class Settings {
 		}
 	}
 
-	public function import_from_secure_json( array $import, array $list = array(), bool $silent = false ) : bool {
+	public function import_from_secure_json( array $import, array $list = array(), bool $silent = false ): bool {
 		$name = $import['name'] ?? false;
 		$ctrl = $import['ctrl'] ?? false;
 		$raw  = $import['data'] ?? false;
@@ -336,11 +311,11 @@ abstract class Settings {
 		return false;
 	}
 
-	public function export_to_json( array $list = array() ) : bool|string {
+	public function export_to_json( array $list = array() ): bool|string {
 		return wp_json_encode( $this->_settings_to_array( $list ) );
 	}
 
-	public function export_to_secure_json( array $list = array() ) : bool|string {
+	public function export_to_secure_json( array $list = array() ): bool|string {
 		$export = $this->_settings_to_array( $list );
 
 		$encoded = wp_json_encode( $export );
@@ -355,21 +330,22 @@ abstract class Settings {
 		$export = array(
 			'name' => $name,
 			'ctrl' => strtolower( wp_generate_password( 8, false ) ) . md5( $encoded . $name . $size ) . strtolower( wp_generate_password( 24, false ) ),
-			'data' => urlencode( base64_encode( gzcompress( $encoded, 9 ) ) ), // phpcs:ignore Generic.PHP.ForbiddenFunctions
+			'data' => urlencode( base64_encode( gzcompress( $encoded, 9 ) ) ),
+			// phpcs:ignore Generic.PHP.ForbiddenFunctions
 		);
 
 		return wp_json_encode( $export, JSON_PRETTY_PRINT );
 	}
 
-	public function file_version() : string {
+	public function file_version(): string {
 		return $this->i()->version . '.' . $this->i()->build;
 	}
 
-	public function plugin_version() : string {
+	public function plugin_version(): string {
 		return 'v' . $this->i()->version . '_b' . $this->i()->build;
 	}
 
-	public function reset_feature( string $name, bool $save = true ) : bool {
+	public function reset_feature( string $name, bool $save = true ): bool {
 		$defaults = $this->feature_get( $name, true );
 
 		if ( ! empty( $defaults ) ) {
@@ -391,15 +367,15 @@ abstract class Settings {
 		return $this->current['core']['db_version'] ?? 0;
 	}
 
-	public function updated_db_version( $version ) : void {
+	public function updated_db_version( $version ): void {
 		$this->set( 'db_version', $version, 'core', true );
 	}
 
-	protected function _name( string $name, string $force_scope = '' ) : string {
+	protected function _name( string $name, string $force_scope = '' ): string {
 		return 'd4p_' . $this->_group_scope( $name, $force_scope ) . '_' . $this->info->code . '_' . $name;
 	}
 
-	protected function _install() : void {
+	protected function _install(): void {
 		$this->current = $this->_merge();
 
 		$this->current['info'] = $this->info->to_array();
@@ -420,7 +396,7 @@ abstract class Settings {
 		}
 	}
 
-	protected function _update() : void {
+	protected function _update(): void {
 		$old_build = $this->current['info']['build'];
 
 		$this->current['info'] = $this->info->to_array();
@@ -470,7 +446,7 @@ abstract class Settings {
 		$this->_migrate();
 	}
 
-	protected function _db() : void {
+	protected function _db(): void {
 		$installed_version = $this->get_installed_db_version();
 		$current_version   = $this->_install_db()->current_version();
 
@@ -481,7 +457,7 @@ abstract class Settings {
 		}
 	}
 
-	protected function _upgrade( array $old, array $new ) : array {
+	protected function _upgrade( array $old, array $new ): array {
 		foreach ( $new as $key => $value ) {
 			if ( ! array_key_exists( $key, $old ) ) {
 				$old[ $key ] = $value;
@@ -504,15 +480,15 @@ abstract class Settings {
 		return $old;
 	}
 
-	protected function _groups() : array {
+	protected function _groups(): array {
 		return array_keys( $this->settings );
 	}
 
-	protected function _merge() : array {
+	protected function _merge(): array {
 		return $this->settings;
 	}
 
-	protected function _force_load_sitemeta() : void {
+	protected function _force_load_sitemeta(): void {
 		$core_options = array( $this->_name( 'info' ) );
 
 		foreach ( $this->_groups() as $group ) {
@@ -534,7 +510,7 @@ abstract class Settings {
 		}
 	}
 
-	protected function _force_load_options() : void {
+	protected function _force_load_options(): void {
 		$core_options = array( $this->_name( 'info' ) );
 
 		foreach ( $this->_groups() as $group ) {
@@ -562,7 +538,7 @@ abstract class Settings {
 		}
 	}
 
-	protected function _settings_delete( string $name, string $force_scope = '' ) : void {
+	protected function _settings_delete( string $name, string $force_scope = '' ): void {
 		$scope = $this->_group_scope( $name, $force_scope );
 		$_name = $this->_name( $name, $force_scope );
 
@@ -573,7 +549,7 @@ abstract class Settings {
 		}
 	}
 
-	protected function _settings_update( string $name, mixed $data ) : void {
+	protected function _settings_update( string $name, mixed $data ): void {
 		$scope = $this->_group_scope( $name );
 		$_name = $this->_name( $name );
 
@@ -584,7 +560,7 @@ abstract class Settings {
 		}
 	}
 
-	protected function _settings_to_array( array $list = array() ) : array {
+	protected function _settings_to_array( array $list = array() ): array {
 		if ( empty( $list ) ) {
 			$list = $this->_groups();
 			$list = array_diff( $list, $this->skip_export );
@@ -601,7 +577,7 @@ abstract class Settings {
 		return $data;
 	}
 
-	protected function _group_scope( string $name, string $force_scope = '' ) : string {
+	protected function _group_scope( string $name, string $force_scope = '' ): string {
 		$scope = empty( $force_scope ) ? $this->scope : $force_scope;
 
 		if ( empty( $force_scope ) && $scope == 'blog' && in_array( $name, $this->network_groups ) ) {

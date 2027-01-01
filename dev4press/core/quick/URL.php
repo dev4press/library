@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Quick\URL
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Quick;
 
@@ -39,7 +14,7 @@ class URL {
 	 *
 	 * @return bool|string The domain name extracted from the URL.
 	 */
-	public static function domain_name( string $url = '' ) : bool|string {
+	public static function domain_name( string $url = '' ): bool|string {
 		if ( empty( $url ) ) {
 			return '';
 		}
@@ -54,7 +29,7 @@ class URL {
 	 *
 	 * @return string The cleaned domain extracted from the provided URL.
 	 */
-	public static function clean_domain_name( string $url = '' ) : string {
+	public static function clean_domain_name( string $url = '' ): string {
 		$url = empty( $url ) ? get_option( 'siteurl' ) : $url;
 
 		$domain = preg_replace( '|https?://|', '', $url );
@@ -83,7 +58,7 @@ class URL {
 	 *
 	 * @return string The current URL request path, relative to the site home, with the query string included if applicable.
 	 */
-	public static function current_url_request() : string {
+	public static function current_url_request(): string {
 		$path_info = $_SERVER['PATH_INFO'] ?? ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification
 		list( $path_info ) = explode( '?', $path_info );
 		$path_info = str_replace( '%', '%25', $path_info );
@@ -116,7 +91,7 @@ class URL {
 	 *
 	 * @return string The full URL of the current request.
 	 */
-	public static function current_url( bool $use_wp = true ) : string {
+	public static function current_url( bool $use_wp = true ): string {
 		if ( $use_wp ) {
 			return home_url( self::current_url_request() );
 		} else {
@@ -132,16 +107,16 @@ class URL {
 	/**
 	 * Appends UTM campaign tracking parameters to a given URL.
 	 *
-	 * @param string      $url      The base URL to which campaign tracking parameters will be added.
-	 * @param string      $campaign Optional. The campaign name (utm_campaign) to track the marketing campaign.
-	 * @param string      $medium   Optional. The medium (utm_medium) used, such as email, CPC, or social.
-	 * @param string      $content  Optional. The content (utm_content) to differentiate ads or links.
-	 * @param string      $term     Optional. The term (utm_term), typically a keyword for paid search campaigns.
-	 * @param string|null $source   Optional. The source (utm_source), such as a website or platform. Defaults to the current site URL's host.
+	 * @param string $url The base URL to which campaign tracking parameters will be added.
+	 * @param string $campaign Optional. The campaign name (utm_campaign) to track the marketing campaign.
+	 * @param string $medium Optional. The medium (utm_medium) used, such as email, CPC, or social.
+	 * @param string $content Optional. The content (utm_content) to differentiate ads or links.
+	 * @param string $term Optional. The term (utm_term), typically a keyword for paid search campaigns.
+	 * @param string|null $source Optional. The source (utm_source), such as a website or platform. Defaults to the current site URL's host.
 	 *
 	 * @return string The URL with appended campaign tracking parameters.
 	 */
-	public static function add_campaign_tracking( string $url, string $campaign = '', string $medium = '', string $content = '', string $term = '', ?string $source = null ) : string {
+	public static function add_campaign_tracking( string $url, string $campaign = '', string $medium = '', string $content = '', string $term = '', ?string $source = null ): string {
 		if ( ! empty( $campaign ) ) {
 			$url = add_query_arg( 'utm_campaign', $campaign, $url );
 		}

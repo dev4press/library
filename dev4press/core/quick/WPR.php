@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Quick\WP
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Quick;
 
@@ -46,7 +21,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_plugin_installed( string $plugin ) : bool {
+	public static function is_plugin_installed( string $plugin ): bool {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
 		$installed_plugins = get_plugins();
@@ -61,7 +36,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_plugin_active( string $plugin ) : bool {
+	public static function is_plugin_active( string $plugin ): bool {
 		return in_array( $plugin, (array) get_option( 'active_plugins', array() ), true ) || self::is_plugin_active_for_network( $plugin );
 	}
 
@@ -72,7 +47,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_plugin_active_for_network( string $plugin ) : bool {
+	public static function is_plugin_active_for_network( string $plugin ): bool {
 		if ( ! is_multisite() ) {
 			return false;
 		}
@@ -90,7 +65,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_classicpress() : bool {
+	public static function is_classicpress(): bool {
 		return function_exists( 'classicpress_version' ) &&
 		       function_exists( 'classicpress_version_short' );
 	}
@@ -102,7 +77,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_wp_error( mixed $thing ) : bool {
+	public static function is_wp_error( mixed $thing ): bool {
 		return ( $thing instanceof WP_Error ) || ( $thing instanceof Error );
 	}
 
@@ -111,7 +86,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_login_page() : bool {
+	public static function is_login_page(): bool {
 		return isset( $GLOBALS['pagenow'] ) && $GLOBALS['pagenow'] === 'wp-login.php';
 	}
 
@@ -120,7 +95,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_signup_page() : bool {
+	public static function is_signup_page(): bool {
 		return isset( $GLOBALS['pagenow'] ) && $GLOBALS['pagenow'] === 'wp-signup.php';
 	}
 
@@ -129,7 +104,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_activate_page() : bool {
+	public static function is_activate_page(): bool {
 		return isset( $GLOBALS['pagenow'] ) && $GLOBALS['pagenow'] == 'wp-activate.php';
 	}
 
@@ -140,7 +115,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_login_page_action( string $action = '' ) : bool {
+	public static function is_login_page_action( string $action = '' ): bool {
 		$login_page = isset( $GLOBALS['pagenow'] ) && in_array(
 				$GLOBALS['pagenow'],
 				array(
@@ -167,7 +142,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_posts_page() : bool {
+	public static function is_posts_page(): bool {
 		global $wp_query;
 
 		return $wp_query->is_posts_page;
@@ -178,7 +153,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_any_tax() : bool {
+	public static function is_any_tax(): bool {
 		return is_tag() ||
 		       is_tax() ||
 		       is_category();
@@ -189,7 +164,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_bbpress() : bool {
+	public static function is_bbpress(): bool {
 		if ( class_exists( 'bbPress' ) && function_exists( 'is_bbpress' ) ) {
 			return is_bbpress();
 		} else {
@@ -204,7 +179,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_oembed_link( string $url ) : bool {
+	public static function is_oembed_link( string $url ): bool {
 		require_once ABSPATH . WPINC . '/class-oembed.php';
 
 		$oembed = _wp_oembed_get_object();
@@ -216,13 +191,13 @@ class WPR {
 	/**
 	 * Determine whether the current visitor is allowed.
 	 *
-	 * @param bool       $super_admin Allowed state for super admins.
-	 * @param bool|array $user_roles  Allowed roles configuration.
-	 * @param bool       $visitor     Allowed state for visitors.
+	 * @param bool $super_admin Allowed state for super admins.
+	 * @param bool|array $user_roles Allowed roles configuration.
+	 * @param bool $visitor Allowed state for visitors.
 	 *
 	 * @return bool
 	 */
-	public static function is_user_allowed( bool $super_admin, bool|array $user_roles, bool $visitor ) : bool {
+	public static function is_user_allowed( bool $super_admin, bool|array $user_roles, bool $visitor ): bool {
 		if ( is_super_admin() ) {
 			return $super_admin;
 		} else if ( is_user_logged_in() ) {
@@ -253,7 +228,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_permalinks_enabled() : bool {
+	public static function is_permalinks_enabled(): bool {
 		return ! empty( get_option( 'permalink_structure' ) );
 	}
 
@@ -262,7 +237,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_current_user_admin() : bool {
+	public static function is_current_user_admin(): bool {
 		return self::is_current_user_roles( 'administrator' );
 	}
 
@@ -273,7 +248,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function is_current_user_roles( string|array $roles = array() ) : bool {
+	public static function is_current_user_roles( string|array $roles = array() ): bool {
 		$current = self::current_user_roles();
 		$roles   = (array) $roles;
 
@@ -289,12 +264,12 @@ class WPR {
 	/**
 	 * Check whether a specific user has any of the provided roles.
 	 *
-	 * @param int          $user_id User ID.
-	 * @param string|array $roles   Roles to match.
+	 * @param int $user_id User ID.
+	 * @param string|array $roles Roles to match.
 	 *
 	 * @return bool
 	 */
-	public static function is_user_roles( int $user_id, string|array $roles = array() ) : bool {
+	public static function is_user_roles( int $user_id, string|array $roles = array() ): bool {
 		$current = self::get_user_roles( $user_id );
 		$roles   = (array) $roles;
 
@@ -314,7 +289,7 @@ class WPR {
 	 *
 	 * @return array
 	 */
-	public static function get_user_roles( int $user_id ) : array {
+	public static function get_user_roles( int $user_id ): array {
 		$user = get_user_by( 'id', $user_id );
 
 		if ( $user instanceof WP_User ) {
@@ -329,7 +304,7 @@ class WPR {
 	 *
 	 * @return array
 	 */
-	public static function current_user_roles() : array {
+	public static function current_user_roles(): array {
 		if ( is_user_logged_in() ) {
 			global $current_user;
 
@@ -342,14 +317,14 @@ class WPR {
 	/**
 	 * Register one or more actions.
 	 *
-	 * @param string|string[] $tags            Action hook name(s).
-	 * @param callable        $function_to_add Callback to register.
-	 * @param int             $priority       Hook priority.
-	 * @param int             $accepted_args   Number of accepted arguments.
+	 * @param string|string[] $tags Action hook name(s).
+	 * @param callable $function_to_add Callback to register.
+	 * @param int $priority Hook priority.
+	 * @param int $accepted_args Number of accepted arguments.
 	 *
 	 * @return void
 	 */
-	public static function add_action( string|array $tags, callable $function_to_add, int $priority = 10, int $accepted_args = 1 ) : void {
+	public static function add_action( string|array $tags, callable $function_to_add, int $priority = 10, int $accepted_args = 1 ): void {
 		$tags = (array) $tags;
 
 		foreach ( $tags as $tag ) {
@@ -360,14 +335,14 @@ class WPR {
 	/**
 	 * Register one or more filters.
 	 *
-	 * @param string|string[] $tags            Filter hook name(s).
-	 * @param callable        $function_to_add Callback to register.
-	 * @param int             $priority       Hook priority.
-	 * @param int             $accepted_args   Number of accepted arguments.
+	 * @param string|string[] $tags Filter hook name(s).
+	 * @param callable $function_to_add Callback to register.
+	 * @param int $priority Hook priority.
+	 * @param int $accepted_args Number of accepted arguments.
 	 *
 	 * @return void
 	 */
-	public static function add_filter( string|array $tags, callable $function_to_add, int $priority = 10, int $accepted_args = 1 ) : void {
+	public static function add_filter( string|array $tags, callable $function_to_add, int $priority = 10, int $accepted_args = 1 ): void {
 		$tags = (array) $tags;
 
 		foreach ( $tags as $tag ) {
@@ -378,12 +353,12 @@ class WPR {
 	/**
 	 * Flush object cache and optionally reset query cache.
 	 *
-	 * @param bool $cache   Whether to flush cache.
+	 * @param bool $cache Whether to flush cache.
 	 * @param bool $queries Whether to clear stored query data.
 	 *
 	 * @return void
 	 */
-	public static function cache_flush( bool $cache = true, bool $queries = true ) : void {
+	public static function cache_flush( bool $cache = true, bool $queries = true ): void {
 		if ( $cache ) {
 			wp_cache_flush();
 		}
@@ -404,7 +379,7 @@ class WPR {
 	 * @return void
 	 */
 	#[NoReturn]
-	public static function redirect_self() : void {
+	public static function redirect_self(): void {
 		$url = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_url( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/'; // phpcs:ignore WordPress.Security.EscapeOutput,WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput,WordPress.WP.DeprecatedFunctions
 
 		wp_redirect( $url );
@@ -417,7 +392,7 @@ class WPR {
 	 * @return void
 	 */
 	#[NoReturn]
-	public static function redirect_referer() : void {
+	public static function redirect_referer(): void {
 		wp_redirect( wp_get_referer() );
 		exit;
 	}
@@ -438,13 +413,13 @@ class WPR {
 	/**
 	 * Get a trimmed excerpt from a post object.
 	 *
-	 * @param object $post       Post object.
-	 * @param int    $word_limit Maximum number of words.
-	 * @param string $append     Text appended when the excerpt is trimmed.
+	 * @param object $post Post object.
+	 * @param int $word_limit Maximum number of words.
+	 * @param string $append Text appended when the excerpt is trimmed.
 	 *
 	 * @return string
 	 */
-	public static function get_post_excerpt( object $post, int $word_limit = 50, string $append = '...' ) : string {
+	public static function get_post_excerpt( object $post, int $word_limit = 50, string $append = '...' ): string {
 		$content = $post->post_excerpt == '' ? $post->post_content : $post->post_excerpt;
 
 		$content = strip_shortcodes( $content );
@@ -470,7 +445,7 @@ class WPR {
 	 *
 	 * @return string
 	 */
-	public static function get_post_content( object $post ) : string {
+	public static function get_post_content( object $post ): string {
 		$content = $post->post_content;
 
 		if ( post_password_required( $post ) ) {
@@ -486,11 +461,11 @@ class WPR {
 	 * Get the featured image URL for a post.
 	 *
 	 * @param int|object $post_id Post ID or object accepted by WordPress functions.
-	 * @param string     $size    Image size.
+	 * @param string $size Image size.
 	 *
 	 * @return string
 	 */
-	public static function get_thumbnail_url( int|object $post_id, string $size = 'full' ) : string {
+	public static function get_thumbnail_url( int|object $post_id, string $size = 'full' ): string {
 		if ( has_post_thumbnail( $post_id ) ) {
 			$image = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), $size );
 
@@ -507,7 +482,7 @@ class WPR {
 	 *
 	 * @return string
 	 */
-	public static function remove_site_url( string $url ) : string {
+	public static function remove_site_url( string $url ): string {
 		$site_url = untrailingslashit( site_url() );
 
 		if ( str_starts_with( $url, $site_url ) ) {
@@ -520,12 +495,12 @@ class WPR {
 	/**
 	 * Get a post ID by slug.
 	 *
-	 * @param string       $slug      Post slug.
+	 * @param string $slug Post slug.
 	 * @param string|array $post_type Post type name or list of post types.
 	 *
 	 * @return int
 	 */
-	public static function get_post_id_by_slug( string $slug, string|array $post_type = 'page' ) : int {
+	public static function get_post_id_by_slug( string $slug, string|array $post_type = 'page' ): int {
 		$query = new WP_Query(
 			array(
 				'name'                   => $slug,
@@ -545,7 +520,7 @@ class WPR {
 	 *
 	 * @return void
 	 */
-	public static function switch_to_default_theme() : void {
+	public static function switch_to_default_theme(): void {
 		switch_theme( WP_DEFAULT_THEME, WP_DEFAULT_THEME );
 	}
 
@@ -556,7 +531,7 @@ class WPR {
 	 *
 	 * @return array
 	 */
-	public static function list_post_types( array $args = array() ) : array {
+	public static function list_post_types( array $args = array() ): array {
 		$list       = array();
 		$post_types = get_post_types( $args, 'objects' );
 
@@ -574,7 +549,7 @@ class WPR {
 	 *
 	 * @return array
 	 */
-	public static function list_taxonomies( array $args = array() ) : array {
+	public static function list_taxonomies( array $args = array() ): array {
 		$list       = array();
 		$taxonomies = get_taxonomies( $args, 'objects' );
 
@@ -590,7 +565,7 @@ class WPR {
 	 *
 	 * @return array
 	 */
-	public static function list_user_roles() : array {
+	public static function list_user_roles(): array {
 		$roles = array();
 
 		foreach ( wp_roles()->roles as $role => $details ) {
@@ -603,22 +578,22 @@ class WPR {
 	/**
 	 * Return a shortened HTML-safe excerpt.
 	 *
-	 * @param string $text  Input text.
-	 * @param int    $limit Maximum length.
+	 * @param string $text Input text.
+	 * @param int $limit Maximum length.
 	 * @param string|null $more Optional suffix.
 	 *
 	 * @return string
 	 */
-	public static function html_excerpt( string $text, int $limit, ?string $more = null ) : string {
+	public static function html_excerpt( string $text, int $limit, ?string $more = null ): string {
 		return wp_html_excerpt( strip_shortcodes( $text ), $limit, $more );
 	}
 
 	/**
 	 * Verify an AJAX nonce and optionally stop execution on failure.
 	 *
-	 * @param string     $action Action name.
-	 * @param string|int $nonce  Nonce value.
-	 * @param bool       $die    Whether to stop execution when verification fails.
+	 * @param string $action Action name.
+	 * @param string|int $nonce Nonce value.
+	 * @param bool $die Whether to stop execution when verification fails.
 	 *
 	 * @return int|false
 	 */
@@ -645,7 +620,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function post_type_has_archive( string $post_type ) : bool {
+	public static function post_type_has_archive( string $post_type ): bool {
 		if ( post_type_exists( $post_type ) ) {
 			$cpt = get_post_type_object( $post_type );
 
@@ -658,13 +633,13 @@ class WPR {
 	/**
 	 * Output JSON and terminate execution.
 	 *
-	 * @param mixed     $data     Data to encode as JSON.
-	 * @param int|null  $response Optional HTTP status code.
+	 * @param mixed $data Data to encode as JSON.
+	 * @param int|null $response Optional HTTP status code.
 	 *
 	 * @return void
 	 */
 	#[NoReturn]
-	public static function json_die( mixed $data, ?int $response = null ) : void {
+	public static function json_die( mixed $data, ?int $response = null ): void {
 		if ( ! headers_sent() ) {
 			header( 'Content-Type: application/json; charset=utf-8' );
 
@@ -682,11 +657,11 @@ class WPR {
 	 * Check whether a single event is scheduled for a hook.
 	 *
 	 * @param string $hook Action hook name.
-	 * @param array  $args Event arguments.
+	 * @param array $args Event arguments.
 	 *
 	 * @return bool
 	 */
-	public static function is_scheduled_single( string $hook, array $args = array() ) : bool {
+	public static function is_scheduled_single( string $hook, array $args = array() ): bool {
 		$next_event = wp_get_scheduled_event( $hook, $args );
 
 		if ( ! $next_event ) {
@@ -699,7 +674,7 @@ class WPR {
 	/**
 	 * Get the next scheduled timestamp for a hook.
 	 *
-	 * @param string     $hook Action hook name.
+	 * @param string $hook Action hook name.
 	 * @param array|null $args Optional event arguments.
 	 *
 	 * @return int|false
@@ -730,13 +705,13 @@ class WPR {
 	/**
 	 * Delete a scheduled cron event by timestamp, hook and hash.
 	 *
-	 * @param int          $timestamp Event timestamp.
-	 * @param string        $hook      Action hook name.
+	 * @param int $timestamp Event timestamp.
+	 * @param string $hook Action hook name.
 	 * @param array|object|string $hash Event hash or original arguments used to generate the hash.
 	 *
 	 * @return void
 	 */
-	public static function delete_cron_job( int $timestamp, string $hook, array|object|string $hash ) : void {
+	public static function delete_cron_job( int $timestamp, string $hook, array|object|string $hash ): void {
 		$crons = _get_cron_array();
 
 		if ( ! empty( $crons ) ) {
@@ -772,7 +747,7 @@ class WPR {
 	 *
 	 * @return void
 	 */
-	public static function remove_cron( string $hook ) : void {
+	public static function remove_cron( string $hook ): void {
 		$crons = _get_cron_array();
 
 		if ( ! empty( $crons ) ) {
@@ -798,10 +773,10 @@ class WPR {
 	/**
 	 * Get a term by ID or slug.
 	 *
-	 * @param int|string|WP_Term $term    Term ID, slug, or term object.
-	 * @param string             $taxonomy Taxonomy name.
-	 * @param string             $output   Output format.
-	 * @param string             $filter   Filter context.
+	 * @param int|string|WP_Term $term Term ID, slug, or term object.
+	 * @param string $taxonomy Taxonomy name.
+	 * @param string $output Output format.
+	 * @param string $filter Filter context.
 	 *
 	 * @return WP_Term|array|false
 	 */
@@ -822,7 +797,7 @@ class WPR {
 	 *
 	 * @return bool
 	 */
-	public static function has_gravatar( string $email ) : bool {
+	public static function has_gravatar( string $email ): bool {
 		$hash = md5( strtolower( trim( $email ) ) );
 		$url  = 'https://www.gravatar.com/avatar/' . $hash . '?d=404';
 
@@ -847,7 +822,7 @@ class WPR {
 	 *
 	 * @return string
 	 */
-	public static function get_user_display_name( int $user_id = 0 ) : string {
+	public static function get_user_display_name( int $user_id = 0 ): string {
 		if ( $user_id == 0 ) {
 			$user_id = get_current_user_id();
 		}
@@ -870,7 +845,7 @@ class WPR {
 	 *
 	 * @return int
 	 */
-	public static function get_blogs_count() : int {
+	public static function get_blogs_count(): int {
 		if ( is_multisite() ) {
 			return absint( get_sites( array(
 				'count'  => true,
@@ -887,11 +862,11 @@ class WPR {
 	 * @param string $url Attachment URL.
 	 *
 	 * @return int
-     *
+	 *
 	 * Function by Micah Wood
 	 * https://wpscholar.com/blog/get-attachment-id-from-wp-image-url/
 	 */
-	public static function get_attachment_id_from_url( string $url ) : int {
+	public static function get_attachment_id_from_url( string $url ): int {
 		$attachment_id = 0;
 
 		$dir = wp_upload_dir();
@@ -934,11 +909,11 @@ class WPR {
 	/**
 	 * Get the allowed HTML tags list used by KSES.
 	 *
+	 * @return array
 	 * @deprecated 5.5.0 use `KSES::allowed_html_expanded()` instead. To be removed in 5.7.0.
 	 *
-	 * @return array
 	 */
-	public static function kses_expanded_list_of_tags() : array {
+	public static function kses_expanded_list_of_tags(): array {
 		return KSES::allowed_html_expanded();
 	}
 
@@ -949,7 +924,7 @@ class WPR {
 	 *
 	 * @deprecated 5.6.0 Use flush_rewrite_rules() instead.
 	 */
-	public static function flush_rewrite_rules() : void {
+	public static function flush_rewrite_rules(): void {
 		_deprecated_function( __FUNCTION__, '5.6.0', 'flush_rewrite_rules' );
 
 		flush_rewrite_rules();

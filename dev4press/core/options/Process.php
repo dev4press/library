@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Options\Process
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Options;
 
@@ -50,11 +25,11 @@ class Process {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance( string $base = 'dev4press-value', string $prefix = 'dev4press' ) : static {
+	public static function instance( string $base = 'dev4press-value', string $prefix = 'dev4press' ): static {
 		return static::i( $base, $prefix );
 	}
 
-	public static function i( string $base = 'dev4press-value', string $prefix = 'dev4press' ) : static {
+	public static function i( string $base = 'dev4press-value', string $prefix = 'dev4press' ): static {
 		static $process = array();
 
 		if ( ! isset( $process[ $base ] ) ) {
@@ -64,13 +39,13 @@ class Process {
 		return $process[ $base ];
 	}
 
-	public function prepare( $settings ) : Process {
+	public function prepare( $settings ): Process {
 		$this->settings = $settings;
 
 		return $this;
 	}
 
-	public function process( array $request, bool $unslashed = false ) : array {
+	public function process( array $request, bool $unslashed = false ): array {
 		$list = array();
 
 		foreach ( $this->settings as $setting ) {

@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Admin\Network\Plugin
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Admin\Network;
 
@@ -37,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 abstract class Plugin extends BasePlugin {
 	public bool $plugin_network = true;
 
-	public function plugins_preparation() : void {
+	public function plugins_preparation(): void {
 		$blog_menus = true;
 
 		if ( $this->is_multisite ) {
@@ -58,7 +33,7 @@ abstract class Plugin extends BasePlugin {
 		}
 	}
 
-	public function global_admin_notices() : void {
+	public function global_admin_notices(): void {
 		$blog_notices = true;
 
 		if ( $this->is_multisite ) {
@@ -80,7 +55,7 @@ abstract class Plugin extends BasePlugin {
 		}
 	}
 
-	public function current_screen( $screen ) : void {
+	public function current_screen( $screen ): void {
 		if ( $this->is_multisite && is_network_admin() ) {
 			$this->screen_id = $screen->id;
 

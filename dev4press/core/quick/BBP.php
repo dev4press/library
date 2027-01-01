@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Quick\BBP
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Quick;
 
@@ -39,7 +14,7 @@ class BBP {
 	 *
 	 * @return bool True if the plugin is active and meets the minimum version, false otherwise.
 	 */
-	public static function is_active( string $min_version = '2.6' ) : bool {
+	public static function is_active( string $min_version = '2.6' ): bool {
 		if ( WPR::is_plugin_active( 'bbpress/bbpress.php' ) && function_exists( 'bbp_get_version' ) ) {
 			return version_compare( bbp_get_version(), $min_version, '>=' );
 		} else {
@@ -52,7 +27,7 @@ class BBP {
 	 *
 	 * @return array An array of post types, or an empty array if bbPress is not active.
 	 */
-	public static function get_post_types() : array {
+	public static function get_post_types(): array {
 		if ( self::is_active() ) {
 			return array(
 				bbp_get_forum_post_type(),
@@ -69,7 +44,7 @@ class BBP {
 	 *
 	 * @return array An array containing keys representing user roles.
 	 */
-	public static function list_user_roles() : array {
+	public static function list_user_roles(): array {
 		$dynamic_roles = bbp_get_dynamic_roles();
 
 		return array_keys( $dynamic_roles );
@@ -82,7 +57,7 @@ class BBP {
 	 *
 	 * @return array<string, string> An associative array of role slugs and labels.
 	 */
-	public static function get_user_roles( bool $translate = true ) : array {
+	public static function get_user_roles( bool $translate = true ): array {
 		$roles = array();
 
 		$dynamic_roles = bbp_get_dynamic_roles();
@@ -101,7 +76,7 @@ class BBP {
 	 *
 	 * @return array<string, string> An associative array of moderator role slugs and labels.
 	 */
-	public static function get_moderator_roles( bool $translate = true ) : array {
+	public static function get_moderator_roles( bool $translate = true ): array {
 		$roles = array();
 
 		$dynamic_roles = bbp_get_dynamic_roles();
@@ -120,7 +95,7 @@ class BBP {
 	 *
 	 * @return bool True if the current user is a moderator, false otherwise.
 	 */
-	public static function has_moderator_role() : bool {
+	public static function has_moderator_role(): bool {
 		$roles = array_keys( self::get_moderator_roles() );
 
 		if ( is_user_logged_in() ) {
@@ -145,7 +120,7 @@ class BBP {
 	 *
 	 * @return bool True if the current user can moderate, false otherwise.
 	 */
-	public static function can_moderate() : bool {
+	public static function can_moderate(): bool {
 		return current_user_can( 'moderate' );
 	}
 
@@ -156,7 +131,7 @@ class BBP {
 	 *
 	 * @return array<int, object> An array of forum objects indexed by forum ID.
 	 */
-	public static function get_forums_list( array $args = array() ) : array {
+	public static function get_forums_list( array $args = array() ): array {
 		$defaults = array(
 			'post_type'   => bbp_get_forum_post_type(),
 			'numberposts' => - 1,
@@ -187,7 +162,7 @@ class BBP {
 	 *
 	 * @return bool True if the user is a moderator, false otherwise.
 	 */
-	public static function is_user_moderator( int $user_id ) : bool {
+	public static function is_user_moderator( int $user_id ): bool {
 		return WPR::is_user_roles( $user_id, bbp_get_moderator_role() );
 	}
 
@@ -198,7 +173,7 @@ class BBP {
 	 *
 	 * @return bool True if the user is a keymaster, false otherwise.
 	 */
-	public static function is_user_keymaster( int $user_id ) : bool {
+	public static function is_user_keymaster( int $user_id ): bool {
 		return WPR::is_user_roles( $user_id, bbp_get_keymaster_role() );
 	}
 
@@ -207,7 +182,7 @@ class BBP {
 	 *
 	 * @return bool True if the current user is a moderator, false otherwise.
 	 */
-	public static function is_current_user_moderator() : bool {
+	public static function is_current_user_moderator(): bool {
 		return WPR::is_current_user_roles( bbp_get_moderator_role() );
 	}
 
@@ -216,7 +191,7 @@ class BBP {
 	 *
 	 * @return bool True if the current user is a keymaster, false otherwise.
 	 */
-	public static function is_current_user_keymaster() : bool {
+	public static function is_current_user_keymaster(): bool {
 		return WPR::is_current_user_roles( bbp_get_keymaster_role() );
 	}
 
@@ -225,7 +200,7 @@ class BBP {
 	 *
 	 * @return bool True if pretty URLs are enabled, false otherwise.
 	 */
-	public static function can_use_pretty_urls() : bool {
+	public static function can_use_pretty_urls(): bool {
 		if ( function_exists( 'bbp_use_pretty_urls' ) ) {
 			return bbp_use_pretty_urls();
 		}

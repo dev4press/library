@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 abstract class PanelTools extends Panel {
-	protected function init_default_subpanels() : void {
+	protected function init_default_subpanels(): void {
 		$this->subpanels = array(
 			'index'   => array(
 				'title'        => __( 'Tools Index', 'd4plib' ),
@@ -54,13 +54,13 @@ abstract class PanelTools extends Panel {
 		);
 	}
 
-	public function screen_options_show() : void {
+	public function screen_options_show(): void {
 		if ( $this->current_subpanel() == 'import' ) {
 			$this->form_multiform = true;
 		}
 	}
 
-	public function prepare() : void {
+	public function prepare(): void {
 		$_subpanel = $this->a()->subpanel;
 
 		if ( isset( $this->subpanels[ $_subpanel ] ) ) {
@@ -72,7 +72,7 @@ abstract class PanelTools extends Panel {
 		}
 	}
 
-	public function include_accessibility_control() : void {
+	public function include_accessibility_control(): void {
 		$_subpanel = $this->a()->subpanel;
 
 		if ( isset( $this->subpanels[ $_subpanel ] ) ) {

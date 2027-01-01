@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\UI\Elements
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\UI;
 
@@ -41,11 +16,11 @@ class Elements {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : static {
+	public static function instance(): static {
 		return static::i();
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $_instance = null;
 
 		if ( ! $_instance ) {
@@ -55,7 +30,7 @@ class Elements {
 		return $_instance;
 	}
 
-	public function buttons( $buttons, bool $echo = true ) : string {
+	public function buttons( $buttons, bool $echo = true ): string {
 		$render = '<div class="d4p-buttons-wrapper">';
 
 		foreach ( $buttons as $button ) {
@@ -75,7 +50,7 @@ class Elements {
 		return $render;
 	}
 
-	public function input( $value = '', $args = array(), $attr = array(), $aria = array() ) : string {
+	public function input( $value = '', $args = array(), $attr = array(), $aria = array() ): string {
 		$args       = $this->input_prepare_args( $args );
 		$attributes = $this->input_prepare_attributes( $args, $attr, $aria, $value );
 
@@ -88,7 +63,7 @@ class Elements {
 		return $render;
 	}
 
-	public function select( $values, $args = array(), $attr = array() ) : string {
+	public function select( $values, $args = array(), $attr = array() ): string {
 		$args        = $this->select_prepare_args( $args );
 		$attributes  = $this->select_prepare_attributes( $args, $attr );
 		$selected    = is_null( $args['selected'] ) || $args['selected'] === true ? array_keys( $values ) : (array) $args['selected'];
@@ -115,7 +90,7 @@ class Elements {
 		return $render;
 	}
 
-	public function select_grouped( $values, $args = array(), $attr = array() ) : string {
+	public function select_grouped( $values, $args = array(), $attr = array() ): string {
 		foreach ( $values as $group ) {
 			if ( ! isset( $group['values'] ) && ! isset( $group['title'] ) ) {
 				return $this->select( $values, $args, $attr );
@@ -156,7 +131,7 @@ class Elements {
 		return $render;
 	}
 
-	public function checkboxes( $values, $args = array() ) : string {
+	public function checkboxes( $values, $args = array() ): string {
 		$args        = $this->checkboxes_prepare_args( $args );
 		$id          = $this->id_from_name( $args['name'], $args['id'] );
 		$name        = $args['multi'] ? $args['name'] . '[]' : $args['name'];
@@ -188,7 +163,7 @@ class Elements {
 		return $render;
 	}
 
-	public function checkboxes_grouped( $values, $args = array() ) : string {
+	public function checkboxes_grouped( $values, $args = array() ): string {
 		foreach ( $values as $group ) {
 			if ( ! isset( $group['values'] ) && ! isset( $group['title'] ) ) {
 				return $this->checkboxes( $values, $args );
@@ -231,7 +206,7 @@ class Elements {
 		return $render;
 	}
 
-	public function checkboxes_with_hierarchy( $values, $args = array() ) : string {
+	public function checkboxes_with_hierarchy( $values, $args = array() ): string {
 		$args = $this->checkboxes_prepare_args( $args );
 
 		$walker = new CheckboxRadio();
@@ -267,7 +242,7 @@ class Elements {
 		return $render;
 	}
 
-	private function id_from_name( $name, $id = '' ) : string {
+	private function id_from_name( $name, $id = '' ): string {
 		if ( $id == '' ) {
 			$id = str_replace( ']', '', $name );
 			$id = str_replace( '[', '_', $id );
@@ -278,7 +253,7 @@ class Elements {
 		return (string) $id;
 	}
 
-	private function checkboxes_prepare_args( $args ) : array {
+	private function checkboxes_prepare_args( $args ): array {
 		$defaults = array(
 			'selected' => '',
 			'name'     => '',
@@ -312,7 +287,7 @@ class Elements {
 		return $args;
 	}
 
-	private function checkboxes_render_check_uncheck( $multi ) : string {
+	private function checkboxes_render_check_uncheck( $multi ): string {
 		$render = '';
 
 		if ( $multi ) {
@@ -327,7 +302,7 @@ class Elements {
 		return $render;
 	}
 
-	private function input_prepare_args( $args ) : array {
+	private function input_prepare_args( $args ): array {
 		$defaults = array(
 			'echo'         => true,
 			'type'         => 'text',
@@ -354,7 +329,7 @@ class Elements {
 		return wp_parse_args( $args, $defaults );
 	}
 
-	private function select_prepare_args( $args ) : array {
+	private function select_prepare_args( $args ): array {
 		$defaults = array(
 			'selected' => '',
 			'name'     => '',
@@ -371,7 +346,7 @@ class Elements {
 		return wp_parse_args( $args, $defaults );
 	}
 
-	private function select_prepare_attributes( $args, $attr = array() ) : array {
+	private function select_prepare_attributes( $args, $attr = array() ): array {
 		$attributes = array();
 
 		$name = $args['multi'] ? $args['name'] . '[]' : $args['name'];
@@ -414,7 +389,7 @@ class Elements {
 		return $attributes;
 	}
 
-	private function input_prepare_attributes( $args, $attr = array(), $aria = array(), $value = '' ) : array {
+	private function input_prepare_attributes( $args, $attr = array(), $aria = array(), $value = '' ): array {
 		$plain_attr   = array( 'class', 'style', 'title', 'pattern', 'placeholder', 'autocomplete', 'alt' );
 		$numeric_attr = array( 'min', 'max', 'step' );
 		$absint_attr  = array( 'maxlength', 'minlength', 'size' );
@@ -494,7 +469,7 @@ class Elements {
 		return $attributes;
 	}
 
-	private function checkbox_prepare_attributes( $args, $selected, $name, $id, $real_value, $key ) : array {
+	private function checkbox_prepare_attributes( $args, $selected, $name, $id, $real_value, $key ): array {
 		$attributes = array(
 			'type="' . ( $args['multi'] ? 'checkbox' : 'radio' ) . '"',
 			'value="' . $real_value . '"',

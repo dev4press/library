@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Quick\Display
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Quick;
 
@@ -39,7 +14,7 @@ class KSES {
 	 *
 	 * @return string Sanitized HTML.
 	 */
-	public static function post( string $render ) : string {
+	public static function post( string $render ): string {
 		return wp_kses_post( $render );
 	}
 
@@ -50,7 +25,7 @@ class KSES {
 	 *
 	 * @return string Sanitized HTML.
 	 */
-	public static function standard( string $render ) : string {
+	public static function standard( string $render ): string {
 		return wp_kses( $render, self::allowed_html_standard() );
 	}
 
@@ -61,7 +36,7 @@ class KSES {
 	 *
 	 * @return string Sanitized HTML.
 	 */
-	public static function strong( string $render ) : string {
+	public static function strong( string $render ): string {
 		return wp_kses( $render, self::allowed_html_strong() );
 	}
 
@@ -72,7 +47,7 @@ class KSES {
 	 *
 	 * @return string Sanitized HTML.
 	 */
-	public static function buttons( string $render ) : string {
+	public static function buttons( string $render ): string {
 		return wp_kses( $render, self::allowed_html_button() );
 	}
 
@@ -83,7 +58,7 @@ class KSES {
 	 *
 	 * @return string Sanitized HTML.
 	 */
-	public static function select( string $render ) : string {
+	public static function select( string $render ): string {
 		return wp_kses( $render, self::allowed_html_select() );
 	}
 
@@ -94,7 +69,7 @@ class KSES {
 	 *
 	 * @return string Sanitized HTML.
 	 */
-	public static function input( string $render ) : string {
+	public static function input( string $render ): string {
 		return wp_kses( $render, self::allowed_html_input() );
 	}
 
@@ -105,7 +80,7 @@ class KSES {
 	 *
 	 * @return string Sanitized HTML.
 	 */
-	public static function checkboxes( string $render ) : string {
+	public static function checkboxes( string $render ): string {
 		return wp_kses( $render, self::allowed_html_checkboxes() );
 	}
 
@@ -114,7 +89,7 @@ class KSES {
 	 *
 	 * @return array<string, array<string, bool>>
 	 */
-	public static function allowed_html_strong() : array {
+	public static function allowed_html_strong(): array {
 		return array(
 			'strong' => array(
 				'class' => true,
@@ -136,7 +111,7 @@ class KSES {
 	 *
 	 * @return array<string, array<string, bool>>
 	 */
-	public static function allowed_html_button() : array {
+	public static function allowed_html_button(): array {
 		return array(
 			'div'    => array(
 				'id'    => true,
@@ -171,7 +146,7 @@ class KSES {
 	 *
 	 * @return array<string, array<string, bool>>
 	 */
-	public static function allowed_html_select() : array {
+	public static function allowed_html_select(): array {
 		return array(
 			'select'   => array(
 				'class'    => true,
@@ -198,7 +173,7 @@ class KSES {
 	 *
 	 * @return array<string, array<string, bool>>
 	 */
-	public static function allowed_html_input() : array {
+	public static function allowed_html_input(): array {
 		return array(
 			'input' => array(
 				'class'        => true,
@@ -234,7 +209,7 @@ class KSES {
 	 *
 	 * @return array<string, array<string, bool>>
 	 */
-	public static function allowed_html_checkboxes() : array {
+	public static function allowed_html_checkboxes(): array {
 		return array(
 			'a'     => array(
 				'class' => true,
@@ -275,7 +250,7 @@ class KSES {
 	 *
 	 * @return array<string, array<string, bool>>
 	 */
-	public static function allowed_html_standard() : array {
+	public static function allowed_html_standard(): array {
 		$list = array(
 			'code'   => array(),
 			'br'     => array(),
@@ -319,7 +294,7 @@ class KSES {
 	 *
 	 * @return array<string, array<string, bool>>
 	 */
-	public static function allowed_html_expanded() : array {
+	public static function allowed_html_expanded(): array {
 		$list = array(
 			'abbr'       => array(),
 			'br'         => array(),
@@ -409,7 +384,7 @@ class KSES {
 	 *
 	 * @return array<string, array<string, bool>> Updated allowed tags.
 	 */
-	public static function expand_tags_with_attributes( array $tags ) : array {
+	public static function expand_tags_with_attributes( array $tags ): array {
 		foreach ( $tags as &$attrs ) {
 			$attrs['id']     = true;
 			$attrs['class']  = true;

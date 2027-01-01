@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Shared\Enqueue
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Shared;
 
@@ -34,6 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Resources {
 	private array $_ui = array(
 		'js'  => array(
+			'job-panel'     => array(
+				'file' => 'job-panel.min',
+				'ext'  => 'js',
+			),
 			'meta'          => array(
 				'file' => 'meta',
 				'ext'  => 'js',
@@ -82,6 +61,11 @@ class Resources {
 			),
 		),
 		'css' => array(
+			'job-panel'  => array(
+				'file' => 'job-panel.min',
+				'ext'  => 'css',
+				'int'  => array( 'font' ),
+			),
 			'pack'       => array(
 				'file' => 'pack.min',
 				'ext'  => 'css',
@@ -226,11 +210,11 @@ class Resources {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : static {
+	public static function instance(): static {
 		return static::i();
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $instance = null;
 
 		if ( ! isset( $instance ) ) {
@@ -240,19 +224,19 @@ class Resources {
 		return $instance;
 	}
 
-	public function shared_js() : array {
+	public function shared_js(): array {
 		return $this->_shared['js'];
 	}
 
-	public function shared_css() : array {
+	public function shared_css(): array {
 		return $this->_shared['css'];
 	}
 
-	public function ui_js() : array {
+	public function ui_js(): array {
 		return $this->_ui['js'];
 	}
 
-	public function ui_css() : array {
+	public function ui_css(): array {
 		return $this->_ui['css'];
 	}
 }

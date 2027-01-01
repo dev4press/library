@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Task\Runner
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Task;
 
@@ -43,7 +18,7 @@ abstract class Runner {
 	protected function __construct() {
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $instance = array();
 
 		if ( ! isset( $instance[ static::class ] ) ) {
@@ -53,16 +28,16 @@ abstract class Runner {
 		return $instance[ static::class ];
 	}
 
-	public function job_run() : void {
+	public function job_run(): void {
 		$this->job_clear();
 		$this->job->start();
 	}
 
-	public function job_clear() : void {
+	public function job_clear(): void {
 		$this->job->delete();
 	}
 
-	public function job_abort() : void {
+	public function job_abort(): void {
 		$this->job->abort();
 	}
 
@@ -86,7 +61,7 @@ abstract class Runner {
 		return $this->data['tasks'] ?? array();
 	}
 
-	public function current_completed() : array {
+	public function current_completed(): array {
 		$completed = array(
 			'done'  => $this->data['info']['done'] ?? 0,
 			'total' => $this->data['info']['total'] ?? 0,
@@ -97,23 +72,23 @@ abstract class Runner {
 		return $completed;
 	}
 
-	public function get_name() : string {
+	public function get_name(): string {
 		return $this->name;
 	}
 
-	public function get_scope() : string {
+	public function get_scope(): string {
 		return $this->scope;
 	}
 
-	public function get_action_nonce( string $name ) : string {
+	public function get_action_nonce( string $name ): string {
 		return $this->name . '-runner-nonce-' . $name;
 	}
 
-	public function get_action_code( string $name ) : string {
+	public function get_action_code( string $name ): string {
 		return $this->name . '-runner-code-' . $name;
 	}
 
-	public function get_tabs() : array {
+	public function get_tabs(): array {
 		$_tabs   = array();
 		$_status = $this->current_status();
 
@@ -142,7 +117,7 @@ abstract class Runner {
 		return $_tabs;
 	}
 
-	public function render_messages() : string {
+	public function render_messages(): string {
 		$messages = $this->current_messages();
 
 		if ( ! in_array( $this->current_status(), array( 'empty', 'done' ) ) ) {
@@ -189,7 +164,7 @@ abstract class Runner {
 		return $render;
 	}
 
-	public function list_statuses() : array {
+	public function list_statuses(): array {
 		return array(
 			'empty'   => array(
 				'label' => __( 'Empty', 'd4plib' ),

@@ -1,34 +1,10 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Plugins\Core
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Plugins;
 
 use Dev4Press\v57\API\Store;
 use Dev4Press\v57\Core\DateTime;
+use Dev4Press\v57\Core\Features\Load;
 use Dev4Press\v57\Core\Quick\BBP;
 use Dev4Press\v57\Core\Quick\KSES;
 use Dev4Press\v57\Library;
@@ -65,11 +41,11 @@ abstract class Core {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : static {
+	public static function instance(): static {
 		return static::i();
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $instance = array();
 
 		if ( ! isset( $instance[ static::class ] ) ) {
@@ -79,11 +55,11 @@ abstract class Core {
 		return $instance[ static::class ];
 	}
 
-	public function datetime() : DateTime {
+	public function datetime(): DateTime {
 		return Library::i()->datetime();
 	}
 
-	public function edition() : string {
+	public function edition(): string {
 		if ( $this->license ) {
 			return $this->fs()->can_use_premium_code__premium_only() ? 'pro' : 'lite';
 		}
@@ -91,14 +67,14 @@ abstract class Core {
 		return 'free';
 	}
 
-	public function edition_label( bool $only_pro = false ) : string {
+	public function edition_label( bool $only_pro = false ): string {
 		$edition = $this->edition();
 		$label   = $edition == 'pro' ? 'Pro' : ( $edition == 'lite' ? 'Lite' : 'Free' );
 
 		return ( $only_pro && $edition == 'pro' ) || ! $only_pro ? $label : '';
 	}
 
-	public function plugins_loaded() : void {
+	public function plugins_loaded(): void {
 		$this->is_debug = WordPress::i()->is_script_debug();
 
 		if ( $this->widgets === true || ! empty( $this->widgets ) ) {
@@ -125,12 +101,12 @@ abstract class Core {
 		}
 	}
 
-	public function load_textdomain() : void {
+	public function load_textdomain(): void {
 		load_plugin_textdomain( $this->plugin, false, $this->plugin . '/languages' );
 		load_plugin_textdomain( 'd4plib', false, $this->plugin . '/' . Library::i()->base_path() . '/languages' );
 	}
 
-	public function init_capabilities() : void {
+	public function init_capabilities(): void {
 		$role = get_role( 'administrator' );
 
 		if ( ! is_null( $role ) ) {
@@ -140,21 +116,21 @@ abstract class Core {
 		}
 	}
 
-	public function plugin_name() : string {
+	public function plugin_name(): string {
 		return $this->plugin . '/' . $this->plugin . '.php';
 	}
 
-	public function deactivate() : void {
+	public function deactivate(): void {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
 		deactivate_plugins( $this->plugin_name() );
 	}
 
-	public function recommend() : string {
+	public function recommend(): string {
 		return Store::i()->render( $this->plugin );
 	}
 
-	public function after_setup_theme() : void {
+	public function after_setup_theme(): void {
 	}
 
 	public function widgets_init() {
@@ -163,7 +139,7 @@ abstract class Core {
 	public function enqueue_scripts() {
 	}
 
-	public function system_requirements_notices() : void {
+	public function system_requirements_notices(): void {
 		$plugin   = $this->s()->i()->name();
 		$versions = array();
 
@@ -187,15 +163,15 @@ abstract class Core {
 		$this->deactivate();
 	}
 
-	public function store_widget_instance( $instance ) : void {
+	public function store_widget_instance( $instance ): void {
 		$this->_widget_instance = (array) $instance;
 	}
 
-	public function widget_instance() : array {
+	public function widget_instance(): array {
 		return $this->_widget_instance;
 	}
 
-	protected function check_system_requirements() : array {
+	protected function check_system_requirements(): array {
 		if ( DEV4PRESS_NO_SYSREQ_CHECK ) {
 			return array();
 		}
@@ -239,7 +215,7 @@ abstract class Core {
 		return $list;
 	}
 
-	public function hook( string $name ) : string {
+	public function hook( string $name ): string {
 		return $this->plugin_prefix . '_' . $name;
 	}
 
@@ -249,12 +225,12 @@ abstract class Core {
 
 	abstract public function run();
 
-	/** @return NULL|\Dev4Press\v57\Core\Plugins\Settings */
+	/** @return NULL|Settings */
 	abstract public function s();
 
-	/** @return NULL|\Dev4Press\v57\Core\Plugins\Settings */
+	/** @return NULL|Settings */
 	abstract public function b();
 
-	/** @return NULL|\Dev4Press\v57\Core\Features\Load */
+	/** @return NULL|Load */
 	abstract public function f();
 }

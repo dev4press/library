@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Quick\Sanitize
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Quick;
 
@@ -37,13 +12,13 @@ class Sanitize {
 	/**
 	 * Sanitize a date-like value using a specific format.
 	 *
-	 * @param string $value           The value to sanitize.
-	 * @param string $format          Date format used for parsing and output.
+	 * @param string $value The value to sanitize.
+	 * @param string $format Date format used for parsing and output.
 	 * @param string $return_on_error Value returned when parsing fails.
 	 *
 	 * @return string
 	 */
-	public static function date( string $value, string $format = 'Y-m-d', string $return_on_error = '' ) : string {
+	public static function date( string $value, string $format = 'Y-m-d', string $return_on_error = '' ): string {
 		$dt = DateTime::createFromFormat( '!' . $format, $value );
 
 		if ( $dt === false ) {
@@ -56,26 +31,26 @@ class Sanitize {
 	/**
 	 * Sanitize a time-like value using a specific format.
 	 *
-	 * @param string $value           The value to sanitize.
-	 * @param string $format          Time format used for parsing and output.
+	 * @param string $value The value to sanitize.
+	 * @param string $format Time format used for parsing and output.
 	 * @param string $return_on_error Value returned when parsing fails.
 	 *
 	 * @return string
 	 */
-	public static function time( string $value, string $format = 'H:i:s', string $return_on_error = '' ) : string {
+	public static function time( string $value, string $format = 'H:i:s', string $return_on_error = '' ): string {
 		return self::date( $value, $format, $return_on_error );
 	}
 
 	/**
 	 * Sanitize a month-like value using a specific format.
 	 *
-	 * @param string $value           The value to sanitize.
-	 * @param string $format          Month format used for parsing and output.
+	 * @param string $value The value to sanitize.
+	 * @param string $format Month format used for parsing and output.
 	 * @param string $return_on_error Value returned when parsing fails.
 	 *
 	 * @return string
 	 */
-	public static function month( string $value, string $format = 'Y-m', string $return_on_error = '' ) : string {
+	public static function month( string $value, string $format = 'Y-m', string $return_on_error = '' ): string {
 		return self::date( $value, $format, $return_on_error );
 	}
 
@@ -86,7 +61,7 @@ class Sanitize {
 	 *
 	 * @return int
 	 */
-	public static function absint( mixed $value ) : int {
+	public static function absint( mixed $value ): int {
 		return absint( $value );
 	}
 
@@ -97,7 +72,7 @@ class Sanitize {
 	 *
 	 * @return string
 	 */
-	public static function email( string $email ) : string {
+	public static function email( string $email ): string {
 		return sanitize_email( $email );
 	}
 
@@ -108,19 +83,19 @@ class Sanitize {
 	 *
 	 * @return string
 	 */
-	public static function url( string $url ) : string {
+	public static function url( string $url ): string {
 		return sanitize_url( $url ); // phpcs:ignore WordPress.WP.DeprecatedFunctions
 	}
 
 	/**
 	 * Sanitize a value as a key string.
 	 *
-	 * @param mixed $text    The value to sanitize.
-	 * @param bool  $unslash Whether to remove request slashes first.
+	 * @param mixed $text The value to sanitize.
+	 * @param bool $unslash Whether to remove request slashes first.
 	 *
 	 * @return string
 	 */
-	public static function key( mixed $text, bool $unslash = true ) : string {
+	public static function key( mixed $text, bool $unslash = true ): string {
 		$text = $unslash ? stripslashes( (string) $text ) : (string) $text;
 
 		return sanitize_key( $text );
@@ -129,12 +104,12 @@ class Sanitize {
 	/**
 	 * Sanitize a value as a slug.
 	 *
-	 * @param mixed $text    The value to sanitize.
-	 * @param bool  $unslash Whether to remove request slashes first.
+	 * @param mixed $text The value to sanitize.
+	 * @param bool $unslash Whether to remove request slashes first.
 	 *
 	 * @return string
 	 */
-	public static function slug( mixed $text, bool $unslash = true ) : string {
+	public static function slug( mixed $text, bool $unslash = true ): string {
 		if ( is_null( $text ) ) {
 			return '';
 		}
@@ -147,12 +122,12 @@ class Sanitize {
 	/**
 	 * Sanitize a value as a slug that can contain slashes.
 	 *
-	 * @param mixed $text    The value to sanitize.
-	 * @param bool  $unslash Whether to remove request slashes first.
+	 * @param mixed $text The value to sanitize.
+	 * @param bool $unslash Whether to remove request slashes first.
 	 *
 	 * @return string
 	 */
-	public static function slug_with_slashes( mixed $text, bool $unslash = true ) : string {
+	public static function slug_with_slashes( mixed $text, bool $unslash = true ): string {
 		if ( is_null( $text ) ) {
 			return '';
 		}
@@ -166,13 +141,13 @@ class Sanitize {
 	/**
 	 * Sanitize a value as plain text.
 	 *
-	 * @param mixed $text             The value to sanitize.
-	 * @param bool  $strip_shortcodes Whether shortcodes should be removed first.
-	 * @param bool  $unslash          Whether to remove request slashes first.
+	 * @param mixed $text The value to sanitize.
+	 * @param bool $strip_shortcodes Whether shortcodes should be removed first.
+	 * @param bool $unslash Whether to remove request slashes first.
 	 *
 	 * @return string
 	 */
-	public static function text( mixed $text, bool $strip_shortcodes = false, bool $unslash = true ) : string {
+	public static function text( mixed $text, bool $strip_shortcodes = false, bool $unslash = true ): string {
 		if ( is_null( $text ) ) {
 			return '';
 		}
@@ -189,15 +164,15 @@ class Sanitize {
 	/**
 	 * Sanitize a value as HTML.
 	 *
-	 * @param mixed             $text             The value to sanitize.
-	 * @param array|string|null $tags             Allowed HTML tags. Defaults to 'post'.
-	 * @param array             $protocols        Allowed protocols.
-	 * @param bool              $strip_shortcodes Whether shortcodes should be removed first.
-	 * @param bool              $unslash          Whether to remove request slashes first.
+	 * @param mixed $text The value to sanitize.
+	 * @param array|string|null $tags Allowed HTML tags. Defaults to 'post'.
+	 * @param array $protocols Allowed protocols.
+	 * @param bool $strip_shortcodes Whether shortcodes should be removed first.
+	 * @param bool $unslash Whether to remove request slashes first.
 	 *
 	 * @return string
 	 */
-	public static function html( mixed $text, mixed $tags = null, array $protocols = array(), bool $strip_shortcodes = false, bool $unslash = true ) : string {
+	public static function html( mixed $text, mixed $tags = null, array $protocols = array(), bool $strip_shortcodes = false, bool $unslash = true ): string {
 		if ( is_null( $text ) ) {
 			return '';
 		}
@@ -215,13 +190,13 @@ class Sanitize {
 	/**
 	 * Deep-sanitize array values using one of the supported sanitizers.
 	 *
-	 * @param array  $input            Input array to sanitize.
-	 * @param string $method           Sanitizing method: html, text, key, or slug.
-	 * @param bool   $strip_shortcodes Whether shortcodes should be removed first.
+	 * @param array $input Input array to sanitize.
+	 * @param string $method Sanitizing method: html, text, key, or slug.
+	 * @param bool $strip_shortcodes Whether shortcodes should be removed first.
 	 *
 	 * @return array
 	 */
-	public static function deep( array $input, string $method, bool $strip_shortcodes = false ) : array {
+	public static function deep( array $input, string $method, bool $strip_shortcodes = false ): array {
 		switch ( $method ) {
 			default:
 			case 'html':
@@ -252,7 +227,7 @@ class Sanitize {
 	 *
 	 * @return string
 	 */
-	public static function html_classes( array|string $classes ) : string {
+	public static function html_classes( array|string $classes ): string {
 		$list = is_array( $classes ) ? $classes : explode( ' ', trim( stripslashes( $classes ) ) );
 		$list = array_map( 'sanitize_html_class', $list );
 
@@ -263,11 +238,11 @@ class Sanitize {
 	 * Sanitize a list of IDs.
 	 *
 	 * @param array|scalar|null $ids IDs to sanitize.
-	 * @param callable|string   $map Mapping callback used for each value.
+	 * @param callable|string $map Mapping callback used for each value.
 	 *
 	 * @return array
 	 */
-	public static function ids_list( mixed $ids, string $map = 'absint' ) : array {
+	public static function ids_list( mixed $ids, string $map = 'absint' ): array {
 		if ( empty( $ids ) ) {
 			return array();
 		}
@@ -287,7 +262,7 @@ class Sanitize {
 	 *
 	 * @return string
 	 */
-	public static function file_path( string $filename ) : string {
+	public static function file_path( string $filename ): string {
 		$filename_raw = $filename;
 
 		$special_chars = apply_filters(
@@ -337,13 +312,13 @@ class Sanitize {
 	/**
 	 * Read a switch-style array from POST data.
 	 *
-	 * @param string      $key     Main POST key.
+	 * @param string $key Main POST key.
 	 * @param bool|string $sub_key Optional sub-key to read from.
-	 * @param string      $value   Expected value for enabled entries.
+	 * @param string $value Expected value for enabled entries.
 	 *
 	 * @return array
 	 */
-	public static function _get_switch_array( string $key, bool|string $sub_key = false, string $value = 'on' ) : array {
+	public static function _get_switch_array( string $key, bool|string $sub_key = false, string $value = 'on' ): array {
 		$source = self::deep( $_POST[ $key ] ?? array(), 'key' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification
 		$source = $sub_key !== false ? ( $source[ $sub_key ] ?? array() ) : $source;
 		$result = array();
@@ -360,48 +335,48 @@ class Sanitize {
 	/**
 	 * Get a slug value from query parameters.
 	 *
-	 * @param string $name    Query parameter name.
+	 * @param string $name Query parameter name.
 	 * @param string $default Default value if parameter is missing.
 	 *
 	 * @return string
 	 */
-	public static function _get_slug( string $name, string $default = '' ) : string {
+	public static function _get_slug( string $name, string $default = '' ): string {
 		return ! empty( $_GET[ $name ] ) ? self::slug( $_GET[ $name ] ) : $default; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification
 	}
 
 	/**
 	 * Get a text value from query parameters.
 	 *
-	 * @param string $name    Query parameter name.
+	 * @param string $name Query parameter name.
 	 * @param string $default Default value if parameter is missing.
 	 *
 	 * @return string
 	 */
-	public static function _get_text( string $name, string $default = '' ) : string {
+	public static function _get_text( string $name, string $default = '' ): string {
 		return ! empty( $_GET[ $name ] ) ? self::text( $_GET[ $name ] ) : $default; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification
 	}
 
 	/**
 	 * Get an absolute integer value from query parameters.
 	 *
-	 * @param string $name    Query parameter name.
-	 * @param int    $default Default value if parameter is missing.
+	 * @param string $name Query parameter name.
+	 * @param int $default Default value if parameter is missing.
 	 *
 	 * @return int
 	 */
-	public static function _get_absint( string $name, int $default = 0 ) : int {
+	public static function _get_absint( string $name, int $default = 0 ): int {
 		return ! empty( $_GET[ $name ] ) ? absint( $_GET[ $name ] ) : $default; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification
 	}
 
 	/**
 	 * Get a list of IDs from query parameters.
 	 *
-	 * @param string $name    Query parameter name.
-	 * @param array  $default Default value if parameter is missing.
+	 * @param string $name Query parameter name.
+	 * @param array $default Default value if parameter is missing.
 	 *
 	 * @return array
 	 */
-	public static function _get_ids( string $name, array $default = array() ) : array {
+	public static function _get_ids( string $name, array $default = array() ): array {
 		$ids = isset( $_GET[ $name ] ) ? (array) $_GET[ $name ] : $default; // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
 
 		return self::ids_list( $ids );
@@ -410,7 +385,7 @@ class Sanitize {
 	/**
 	 * @deprecated 5.6.0 Use Sanitize::slug_with_slashes() instead.
 	 */
-	public static function slag_with_slashes( mixed $text ) : string {
+	public static function slag_with_slashes( mixed $text ): string {
 		_deprecated_function( __FUNCTION__, '5.6.0', 'Sanitize::slug_with_slashes()' );
 
 		return Sanitize::slug_with_slashes( $text );

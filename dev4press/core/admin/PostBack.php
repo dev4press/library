@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Admin\PostBack
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Admin;
 
@@ -48,7 +23,7 @@ abstract class PostBack {
 		}
 	}
 
-	/** @return \Dev4Press\v57\Core\Admin\Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|\Dev4Press\v57\Core\Admin\Submenu\Plugin */
+	/** @return Plugin|\Dev4Press\v57\Core\Admin\Menu\Plugin|\Dev4Press\v57\Core\Admin\Submenu\Plugin */
 	public function a() {
 		return $this->admin;
 	}
@@ -57,15 +32,15 @@ abstract class PostBack {
 		return $this->page;
 	}
 
-	public function get_page_name( $name ) : string {
+	public function get_page_name( $name ): string {
 		return $this->a()->plugin . '-' . $name;
 	}
 
-	public function check_referer( $name ) : void {
+	public function check_referer( $name ): void {
 		check_admin_referer( $this->get_page_name( $name ) . '-options' );
 	}
 
-	public function check_capability( $name ) : bool {
+	public function check_capability( $name ): bool {
 		if ( ! current_user_can( $this->a()->get_panel_cap( $name ) ) ) {
 			wp_die( esc_html__( 'You are not authorized to submit data for processing for this panel.', 'd4plib' ), esc_html__( 'Unauthorized request.', 'd4plib' ) );
 		}
@@ -73,7 +48,7 @@ abstract class PostBack {
 		return true;
 	}
 
-	protected function process() : void {
+	protected function process(): void {
 		if ( $this->p() == $this->get_page_name( 'tools' ) ) {
 			$this->check_referer( 'tools' );
 			$this->check_capability( 'tools' );
@@ -100,7 +75,7 @@ abstract class PostBack {
 		}
 	}
 
-	protected function tools() : void {
+	protected function tools(): void {
 		if ( $this->a()->subpanel == 'remove' ) {
 			$this->remove();
 		} else if ( $this->a()->subpanel == 'import' ) {
@@ -109,7 +84,7 @@ abstract class PostBack {
 	}
 
 	#[NoReturn]
-	protected function settings( $request ) : void {
+	protected function settings( $request ): void {
 		$base = $this->a()->settings_definitions()->settings( $this->a()->subpanel );
 		$this->_process_save_data( $base, $request );
 
@@ -122,7 +97,7 @@ abstract class PostBack {
 	}
 
 	#[NoReturn]
-	protected function features( $request ) : void {
+	protected function features( $request ): void {
 		$base = $this->a()->features_definitions( $this->a()->subpanel )->settings();
 		$this->_process_save_data( $base, $request );
 
@@ -135,7 +110,7 @@ abstract class PostBack {
 	}
 
 	#[NoReturn]
-	protected function import() : void {
+	protected function import(): void {
 		global $wp_filesystem;
 
 		$url = $this->a()->current_url();
@@ -169,7 +144,7 @@ abstract class PostBack {
 		exit;
 	}
 
-	protected function _process_save_data( $base, $request ) : void {
+	protected function _process_save_data( $base, $request ): void {
 		$data = Process::i( $this->a()->n(), $this->a()->plugin_prefix )->prepare( $base )->process( $request, true );
 
 		$filter  = $this->a()->h( 'settings_save_settings_value' );

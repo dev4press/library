@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Admin\Submenu\Plugin
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Admin\Submenu;
 
@@ -39,11 +14,11 @@ abstract class Plugin extends BasePlugin {
 
 	protected string $menu = 'options-general.php';
 
-	public function main_url() : string {
+	public function main_url(): string {
 		return self_admin_url( $this->menu . '?page=' . $this->plugin );
 	}
 
-	public function current_url( $with_subpanel = true ) : string {
+	public function current_url( $with_subpanel = true ): string {
 		$url = $this->main_url();
 
 		if ( $this->panel !== false && $this->panel != '' ) {
@@ -57,11 +32,11 @@ abstract class Plugin extends BasePlugin {
 		return $url;
 	}
 
-	public function subpanel_url( $subpanel = '', $args = '', $network = null ) : string {
+	public function subpanel_url( $subpanel = '', $args = '', $network = null ): string {
 		return $this->panel_url( '', $subpanel, $args, $network );
 	}
 
-	public function panel_url( $panel = 'dashboard', $subpanel = '', $args = '', $network = null ) : string {
+	public function panel_url( $panel = 'dashboard', $subpanel = '', $args = '', $network = null ): string {
 		$panel = empty( $panel ) ? $this->panel : $panel;
 		$url   = $this->main_url();
 
@@ -78,7 +53,7 @@ abstract class Plugin extends BasePlugin {
 		return $url;
 	}
 
-	public function admin_menu() : void {
+	public function admin_menu(): void {
 		$this->page_ids[] = add_submenu_page(
 			$this->menu,
 			$this->plugin_title,
@@ -91,7 +66,7 @@ abstract class Plugin extends BasePlugin {
 		$this->admin_load_hooks();
 	}
 
-	public function current_screen( $screen ) : void {
+	public function current_screen( $screen ): void {
 		if ( ! empty( $this->page_ids[0] ) && $screen->id == $this->page_ids[0] ) {
 			$this->page = true;
 		}

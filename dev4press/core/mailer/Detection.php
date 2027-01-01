@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Mailer\Detection
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Mailer;
 
@@ -50,11 +25,11 @@ class Detection {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : static {
+	public static function instance(): static {
 		return static::i();
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $instance = false;
 
 		if ( $instance === false ) {
@@ -64,7 +39,7 @@ class Detection {
 		return $instance;
 	}
 
-	public function reset() : void {
+	public function reset(): void {
 		$this->detection = array(
 			'name' => '',
 			'data' => '',
@@ -88,7 +63,7 @@ class Detection {
 		return $atts;
 	}
 
-	public function get_label( $name = '' ) : string {
+	public function get_label( $name = '' ): string {
 		if ( ! empty( $this->supported[ $name ]['label'] ) ) {
 			return $this->supported[ $name ]['label'];
 		}
@@ -102,11 +77,11 @@ class Detection {
 		return $this->supported[ $code ] ?? array();
 	}
 
-	public function get_supported_types() : array {
+	public function get_supported_types(): array {
 		return $this->supported;
 	}
 
-	public function test_regex( $atts, $regex ) : bool {
+	public function test_regex( $atts, $regex ): bool {
 		$tests = array();
 
 		if ( $regex['subject'] !== false && ! empty( $atts['subject'] ) ) {
@@ -168,7 +143,7 @@ class Detection {
 		return $atts;
 	}
 
-	public function intercept_buddypress( &$email, $email_type ) : void {
+	public function intercept_buddypress( &$email, $email_type ): void {
 		$this->detection['name'] = 'buddypress-' . $email_type;
 	}
 
@@ -210,11 +185,11 @@ class Detection {
 		return $return;
 	}
 
-	public function intercept_action() : void {
+	public function intercept_action(): void {
 		$this->identify( current_action(), 'action' );
 	}
 
-	protected function caller() : void {
+	protected function caller(): void {
 		$backtrace = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS );
 		$file_path = '';
 		$file_line = '';
@@ -235,7 +210,7 @@ class Detection {
 		}
 	}
 
-	protected function identify( string $name, string $type ) : void {
+	protected function identify( string $name, string $type ): void {
 		foreach ( $this->supported as $code => $data ) {
 			if ( isset( $data[ $type ] ) && $data[ $type ] == $name ) {
 				$this->detection['name'] = $code;
@@ -244,7 +219,7 @@ class Detection {
 		}
 	}
 
-	protected function listen() : void {
+	protected function listen(): void {
 		add_filter( 'wp_mail', array( $this, 'intercept_wp_mail' ), 1 );
 		add_action( 'bp_send_email', array( $this, 'intercept_buddypress' ), 10, 2 );
 		add_filter( 'wpmem_email_filter', array( $this, 'intercept_wp_members' ) );
@@ -263,7 +238,7 @@ class Detection {
 		add_action( 'wp_mail_failed', array( $this, 'reset' ), 100000 );
 	}
 
-	protected function init() : void {
+	protected function init(): void {
 		$this->supported = array(
 			'wp-comment-notify-moderator'                            => array(
 				'filter' => 'comment_moderation_headers',
@@ -607,7 +582,7 @@ class Detection {
 		}
 	}
 
-	public function get_labels() : array {
+	public function get_labels(): array {
 		return array(
 			'wp-comment-notify-moderator'                            => _x( 'Comment Notify Moderator', 'Email Detection Type', 'd4plib' ),
 			'wp-comment-notify-postauthor'                           => _x( 'Comment Notify Post Author', 'Email Detection Type', 'd4plib' ),

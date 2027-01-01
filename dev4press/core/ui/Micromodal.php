@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\UI\Micromodal
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\UI;
 
@@ -57,11 +32,11 @@ class Micromodal {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : static {
+	public static function instance(): static {
 		return static::i();
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $instance = false;
 
 		if ( $instance === false ) {
@@ -71,12 +46,12 @@ class Micromodal {
 		return $instance;
 	}
 
-	public function init( array $args, array $settings = array() ) : void {
+	public function init( array $args, array $settings = array() ): void {
 		$this->args     = wp_parse_args( $args, $this->defaults_args );
 		$this->settings = wp_parse_args( $settings, $this->defaults_settings );
 	}
 
-	public function dialog() : string {
+	public function dialog(): string {
 		$html = $this->_open();
 		$html .= $this->_header();
 		$html .= $this->_content();
@@ -86,7 +61,7 @@ class Micromodal {
 		return $this->_replace( $html );
 	}
 
-	public function dialog_pre() : string {
+	public function dialog_pre(): string {
 		$html = $this->_open();
 		$html .= $this->_header();
 		$html .= '<main class="{{modal-class}}-modal__content" id="{{modal-class}}-modal-{{modal-name}}-content">';
@@ -94,7 +69,7 @@ class Micromodal {
 		return $this->_replace( $html );
 	}
 
-	public function dialog_post() : string {
+	public function dialog_post(): string {
 		$html = '</main>';
 		$html .= $this->_footer();
 		$html .= $this->_close();
@@ -102,7 +77,7 @@ class Micromodal {
 		return $this->_replace( $html );
 	}
 
-	protected function _replace( $html ) : string {
+	protected function _replace( $html ): string {
 		foreach ( $this->args as $key => $value ) {
 			$html = str_replace( '{{' . $key . '}}', $value, $html );
 		}
@@ -110,33 +85,33 @@ class Micromodal {
 		return $html;
 	}
 
-	protected function _open() : string {
+	protected function _open(): string {
 		return '<div data-modal="{{modal-name}}" class="micromodal-{{modal-name}} micromodal-dialog-wrapper {{modal-class}}-modal {{modal-class}}-modal-slide" id="{{modal-class}}-modal-{{modal-name}}" aria-hidden="true">
     <div class="{{modal-class}}-modal__overlay" tabindex="-1"' . ( $this->settings['close-by-overlay'] ? ' data-micromodal-close' : '' ) . '>
         <div class="{{modal-class}}-modal__container" role="dialog" aria-modal="true" aria-labelledby="{{modal-class}}-modal-{{modal-name}}-title">';
 	}
 
-	protected function _header() : string {
+	protected function _header(): string {
 		return '<header class="{{modal-class}}-modal__header">
                 <h2 class="{{modal-class}}-modal__title" id="{{modal-class}}-modal-{{modal-name}}-title">{{modal-title}}</h2>
                 ' . ( $this->settings['close-by-cross'] ? '<button type="button" class="{{modal-class}}-modal__close" aria-label="{{modal-close-label}}" data-micromodal-close></button>' : '' ) . '
             </header>';
 	}
 
-	protected function _content() : string {
+	protected function _content(): string {
 		return '<main class="{{modal-class}}-modal__content" id="{{modal-class}}-modal-{{modal-name}}-content">
                 {{modal-content}}
             </main>';
 	}
 
-	protected function _footer() : string {
+	protected function _footer(): string {
 		return '<footer class="{{modal-class}}-modal__footer">
                 ' . ( $this->settings['show-action-button'] ? '<button type="button" id="{{modal-class}}-modal-{{modal-name}}-submit" class="{{modal-class}}-modal__btn {{modal-class}}-modal__btn-primary">{{modal-button-primary}}</button>' : '' ) . '
                 ' . ( $this->settings['close-by-button'] ? '<button type="button" class="{{modal-class}}-modal__btn" data-micromodal-close>{{modal-button-close}}</button>' : '' ) . '
             </footer>';
 	}
 
-	protected function _close() : string {
+	protected function _close(): string {
 		return '        </div>
     </div>
 </div>';

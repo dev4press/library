@@ -13,7 +13,7 @@ abstract class PanelSettings extends Panel {
 
 	public string $settings_class = '';
 
-	protected function init_default_subpanels() : void {
+	protected function init_default_subpanels(): void {
 		$this->subpanels = array(
 			'index' => array(
 				'title' => __( 'Settings Index', 'd4plib' ),
@@ -31,7 +31,7 @@ abstract class PanelSettings extends Panel {
 		}
 	}
 
-	public function enqueue_scripts_early() : void {
+	public function enqueue_scripts_early(): void {
 		$this->a()->enqueue->js( 'mark' )->js( 'confirmsubmit' );
 	}
 }

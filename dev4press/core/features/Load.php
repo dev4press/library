@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Features\Load
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Features;
 
@@ -49,11 +24,11 @@ abstract class Load {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : static {
+	public static function instance(): static {
 		return static::i();
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $instance = array();
 
 		if ( ! isset( $instance[ static::class ] ) ) {
@@ -63,7 +38,7 @@ abstract class Load {
 		return $instance[ static::class ];
 	}
 
-	protected function allow_load( string $feature, bool $early = false, string $scope = '', bool $main = true ) : bool {
+	protected function allow_load( string $feature, bool $early = false, string $scope = '', bool $main = true ): bool {
 		if ( ! $this->is_hidden( $feature ) ) {
 			if ( $this->is_always_on( $feature ) || $this->is_enabled( $feature ) ) {
 				if ( $early === $this->is_early( $feature ) ) {
@@ -93,7 +68,7 @@ abstract class Load {
 		return false;
 	}
 
-	public function network_mode() : bool {
+	public function network_mode(): bool {
 		return $this->is_network_enabled() && is_multisite();
 	}
 
@@ -101,15 +76,15 @@ abstract class Load {
 		return $this->_list[ $feature ] ?? null;
 	}
 
-	public function list() : array {
+	public function list(): array {
 		return array_keys( $this->_list );
 	}
 
-	public function get_all_active() : array {
+	public function get_all_active(): array {
 		return $this->_active;
 	}
 
-	public function get_all_allowed_to_load() : array {
+	public function get_all_allowed_to_load(): array {
 		$load = array();
 
 		foreach ( $this->_load as $feature => $status ) {
@@ -121,7 +96,7 @@ abstract class Load {
 		return $load;
 	}
 
-	public function load_main( bool $early = false ) : void {
+	public function load_main( bool $early = false ): void {
 		$this->_early_phase = $early;
 
 		$scope = Scope::i()->is_frontend() ? 'front' : 'admin';
@@ -137,7 +112,7 @@ abstract class Load {
 		}
 	}
 
-	public function load_admin() : void {
+	public function load_admin(): void {
 		foreach ( $this->list() as $feature ) {
 			if ( ! empty( $this->_list[ $feature ]['admin'] ) && class_exists( $this->_list[ $feature ]['admin'] ) ) {
 				$this->_list[ $feature ]['admin']::instance();
@@ -145,7 +120,7 @@ abstract class Load {
 		}
 	}
 
-	public function filter_by_attributes( array $attr = array() ) : array {
+	public function filter_by_attributes( array $attr = array() ): array {
 		$list = array();
 
 		foreach ( $this->_list as $code => $feature ) {
@@ -217,7 +192,7 @@ abstract class Load {
 		return $default;
 	}
 
-	public function are_enabled( array $features ) : bool {
+	public function are_enabled( array $features ): bool {
 		$on = true;
 
 		foreach ( $features as $feature ) {
@@ -230,83 +205,83 @@ abstract class Load {
 		return $on;
 	}
 
-	public function is_network_enabled() : bool {
+	public function is_network_enabled(): bool {
 		return (bool) $this->_network_enabled;
 	}
 
-	public function is_scope_enabled() : bool {
+	public function is_scope_enabled(): bool {
 		return (bool) $this->_scope_enabled;
 	}
 
-	public function is_valid( string $feature ) : bool {
+	public function is_valid( string $feature ): bool {
 		return isset( $this->_list[ $feature ] );
 	}
 
-	public function is_enabled( string $feature ) : bool {
+	public function is_enabled( string $feature ): bool {
 		return ! $this->is_hidden( $feature ) && ( ( isset( $this->_load[ $feature ] ) && $this->_load[ $feature ] === true ) || $this->is_always_on( $feature ) );
 	}
 
-	public function is_enabled_on_blog( string $feature ) : bool {
+	public function is_enabled_on_blog( string $feature ): bool {
 		return ! $this->is_hidden( $feature ) && ( isset( $this->_load_blog[ $feature ] ) && $this->_load_blog[ $feature ] === true );
 	}
 
-	public function is_active( string $feature ) : bool {
+	public function is_active( string $feature ): bool {
 		return in_array( $feature, $this->_active );
 	}
 
-	public function is_beta( string $feature ) : bool {
+	public function is_beta( string $feature ): bool {
 		return (bool) $this->attribute( 'is_beta', $feature );
 	}
 
-	public function is_hidden( string $feature ) : bool {
+	public function is_hidden( string $feature ): bool {
 		return (bool) $this->attribute( 'is_hidden', $feature );
 	}
 
-	public function is_main_site_only( string $feature ) : bool {
+	public function is_main_site_only( string $feature ): bool {
 		return (bool) $this->attribute( 'is_main_site_only', $feature );
 	}
 
-	public function is_always_on( string $feature ) : bool {
+	public function is_always_on( string $feature ): bool {
 		return (bool) $this->attribute( 'is_always_on', $feature );
 	}
 
-	public function is_user_only( string $feature ) : bool {
+	public function is_user_only( string $feature ): bool {
 		return (bool) $this->attribute( 'is_user_only', $feature );
 	}
 
-	public function is_visitor_only( string $feature ) : bool {
+	public function is_visitor_only( string $feature ): bool {
 		return (bool) $this->attribute( 'is_visitor_only', $feature );
 	}
 
-	public function is_early( string $feature ) : bool {
+	public function is_early( string $feature ): bool {
 		return (bool) $this->attribute( 'is_early', $feature );
 	}
 
-	public function hidden_reason( string $feature ) : string {
+	public function hidden_reason( string $feature ): string {
 		return (string) $this->attribute( 'hidden_reason', $feature );
 	}
 
-	public function has_settings( string $feature ) : bool {
+	public function has_settings( string $feature ): bool {
 		return (bool) $this->attribute( 'has_settings', $feature );
 	}
 
-	public function has_menu( string $feature ) : bool {
+	public function has_menu( string $feature ): bool {
 		return (bool) $this->attribute( 'has_menu', $feature );
 	}
 
-	public function has_meta_tab( string $feature ) : bool {
+	public function has_meta_tab( string $feature ): bool {
 		return (bool) $this->attribute( 'has_meta_tab', $feature );
 	}
 
-	public function allow_blog_override( string $feature ) : bool {
+	public function allow_blog_override( string $feature ): bool {
 		return (bool) $this->attribute( 'allow_blog_override', $feature );
 	}
 
-	public function get_scope( string $feature ) : string {
+	public function get_scope( string $feature ): string {
 		return $this->attribute( 'scope', $feature );
 	}
 
-	public function panels( array $panels ) : array {
+	public function panels( array $panels ): array {
 		foreach ( $this->_list as $feature => $obj ) {
 			$f = array(
 				'title'         => $obj['label'],
@@ -341,13 +316,13 @@ abstract class Load {
 		return $panels;
 	}
 
-	public function activation( string $feature, bool $status ) : void {
+	public function activation( string $feature, bool $status ): void {
 		if ( $this->is_valid( $feature ) ) {
 			$this->s()->set( $feature, $status, 'load', true );
 		}
 	}
 
-	public function get_counts() : array {
+	public function get_counts(): array {
 		$features = array(
 			'total'  => count( $this->_list ),
 			'active' => 0,

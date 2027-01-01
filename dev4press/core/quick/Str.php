@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Quick\Str
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Quick;
 
@@ -43,7 +18,7 @@ class Str {
 	 *
 	 * @return bool
 	 */
-	public static function is_valid_datetime( string $date, string $format = 'Y-m-d H:i:s' ) : bool {
+	public static function is_valid_datetime( string $date, string $format = 'Y-m-d H:i:s' ): bool {
 		$d = DateTime::createFromFormat( $format, $date );
 
 		return $d && $d->format( $format ) == $date;
@@ -78,7 +53,7 @@ class Str {
 	 *
 	 * @return bool
 	 */
-	public static function is_valid_md5( string $hash = '' ) : bool {
+	public static function is_valid_md5( string $hash = '' ): bool {
 		return strlen( $hash ) == 32 && ctype_xdigit( $hash );
 	}
 
@@ -90,7 +65,7 @@ class Str {
 	 *
 	 * @return bool
 	 */
-	public static function is_json( $input, $allow_scalar = true ) : bool {
+	public static function is_json( $input, $allow_scalar = true ): bool {
 		if ( empty( trim( $input ) ) ) {
 			return false;
 		}
@@ -136,13 +111,13 @@ class Str {
 		return null !== json_decode( $input );
 	}
 
-	public static function has_html( string $text ) : bool {
+	public static function has_html( string $text ): bool {
 		$result = preg_match( '/<\s?[^\>]*\/?\s?>/i', $text );
 
 		return $result === 1;
 	}
 
-	public static function left( string $s1, string $s2 ) : string {
+	public static function left( string $s1, string $s2 ): string {
 		$pos = strpos( $s1, $s2 );
 
 		if ( $pos === false ) {
@@ -152,7 +127,7 @@ class Str {
 		return substr( $s1, 0, $pos );
 	}
 
-	public static function replace_first( string $search, string $replace, string $subject ) : string {
+	public static function replace_first( string $search, string $replace, string $subject ): string {
 		$pos = strpos( $subject, $search );
 
 		if ( $pos !== false ) {
@@ -162,14 +137,14 @@ class Str {
 		return $subject;
 	}
 
-	public static function slug_to_name( string $code, string $sep = '_' ) : string {
+	public static function slug_to_name( string $code, string $sep = '_' ): string {
 		$exp  = explode( $sep, $code );
 		$name = strtolower( join( ' ', $exp ) );
 
 		return ucwords( $name );
 	}
 
-	public static function to_ids( string $input, string $delimiter = ',', string $map = 'absint' ) : array {
+	public static function to_ids( string $input, string $delimiter = ',', string $map = 'absint' ): array {
 		$ids = wp_strip_all_tags( stripslashes( $input ) );
 
 		$ids = explode( $delimiter, $ids );
@@ -179,7 +154,7 @@ class Str {
 		return array_filter( $ids );
 	}
 
-	public static function replace_tags( string $content, array $tags, string $before = '%', string $after = '%' ) : string {
+	public static function replace_tags( string $content, array $tags, string $before = '%', string $after = '%' ): string {
 		foreach ( $tags as $tag => $replace ) {
 			$_tag = $before . $tag . $after;
 
@@ -191,7 +166,7 @@ class Str {
 		return $content;
 	}
 
-	public static function split_to_list( string $value, bool $empty_lines = false ) : array|bool {
+	public static function split_to_list( string $value, bool $empty_lines = false ): array|bool {
 		$elements = preg_split( "/[\n\r]/", $value );
 
 		if ( ! $empty_lines ) {
@@ -209,7 +184,7 @@ class Str {
 		}
 	}
 
-	public static function to_length( string $text, int $length = 200, string $append = '&hellip;' ) : string {
+	public static function to_length( string $text, int $length = 200, string $append = '&hellip;' ): string {
 		$text_length = function_exists( 'mb_strlen' )
 			? mb_strlen( $text )
 			: strlen( $text );
@@ -224,7 +199,7 @@ class Str {
 		return $text;
 	}
 
-	public static function entity_decode( string $content, $quote_style = null, $charset = null ) : string {
+	public static function entity_decode( string $content, $quote_style = null, $charset = null ): string {
 		if ( null === $quote_style ) {
 			$quote_style = ENT_QUOTES;
 		}
@@ -261,7 +236,7 @@ class Str {
 		}
 	}
 
-	public static function short_number_format( $size, $decimals = 0, $sep = '', $strong = false ) : string {
+	public static function short_number_format( $size, $decimals = 0, $sep = '', $strong = false ): string {
 		$_size = intval( $size );
 		$_unit = '';
 
@@ -287,11 +262,11 @@ class Str {
 		}
 	}
 
-	public static function camelcase_to_words( $input ) : array {
+	public static function camelcase_to_words( $input ): array {
 		return preg_split( '/(^[^A-Z]+|[A-Z][^A-Z]+)/', $input, - 1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE );
 	}
 
-	public static function clean_content_for_email( string $content, bool $strip_tags = true ) : string {
+	public static function clean_content_for_email( string $content, bool $strip_tags = true ): string {
 		if ( $strip_tags ) {
 			$content = wp_strip_all_tags( $content );
 		}
@@ -302,7 +277,7 @@ class Str {
 	/**
 	 * @deprecated 5.6.0 Use str_starts_with() instead.
 	 */
-	public static function starts_with( string $haystack, string $needle ) : bool {
+	public static function starts_with( string $haystack, string $needle ): bool {
 		_deprecated_function( __FUNCTION__, '5.6.0', 'str_starts_with' );
 
 		return str_starts_with( $haystack, $needle );
@@ -311,7 +286,7 @@ class Str {
 	/**
 	 * @deprecated 5.6.0 Use str_ends_with() instead.
 	 */
-	public static function ends_with( string $haystack, string $needle ) : bool {
+	public static function ends_with( string $haystack, string $needle ): bool {
 		_deprecated_function( __FUNCTION__, '5.6.0', 'str_ends_with' );
 
 		return str_ends_with( $haystack, $needle );

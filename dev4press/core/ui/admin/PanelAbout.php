@@ -12,7 +12,7 @@ abstract class PanelAbout extends Panel {
 	protected string $default_subpanel = 'whatsnew';
 	protected string $wrapper_class = 'd4p-page-about';
 
-	protected function init_default_subpanels() : void {
+	protected function init_default_subpanels(): void {
 		$this->subpanels = array(
 			'whatsnew'  => array(
 				'title' => __( 'What&#8217;s New', 'd4plib' ),
@@ -53,7 +53,7 @@ abstract class PanelAbout extends Panel {
 		}
 	}
 
-	public function enqueue_scripts() : void {
+	public function enqueue_scripts(): void {
 		$this->a()->enqueue->css( 'about' );
 	}
 }

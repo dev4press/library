@@ -1,29 +1,4 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Features\Admin
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Features;
 
@@ -50,11 +25,11 @@ abstract class Admin {
 	}
 
 	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
-	public static function instance() : static {
+	public static function instance(): static {
 		return static::i();
 	}
 
-	public static function i() : static {
+	public static function i(): static {
 		static $instance = array();
 
 		if ( ! isset( $instance[ static::class ] ) ) {
@@ -74,15 +49,15 @@ abstract class Admin {
 		return $this->f()->get_for_edit( $this->name, $name, $default );
 	}
 
-	public function settings( array $settings = array() ) : array {
+	public function settings( array $settings = array() ): array {
 		return $settings;
 	}
 
-	public function el( string $name, string $title = '', string $notice = '', string $input = '' ) : EL {
+	public function el( string $name, string $title = '', string $notice = '', string $input = '' ): EL {
 		return EL::f( $this->name . '__' . $name, $title, $notice, $input, $this->get( $name ) );
 	}
 
-	public function info( string $title = '', string $notice = '', array $more = array() ) : EL {
+	public function info( string $title = '', string $notice = '', array $more = array() ): EL {
 		return EL::info( $title, $notice, $more );
 	}
 }

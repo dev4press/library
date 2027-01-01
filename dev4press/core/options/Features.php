@@ -1,32 +1,8 @@
 <?php
-/**
- * Name:    Dev4Press\v57\Core\Options\Features
- * Version: v5.7
- * Author:  Milan Petrovic
- * Email:   support@dev4press.com
- * Website: https://www.dev4press.com/
- *
- * @package Dev4PressLibrary
- *
- * == Copyright ==
- * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>
- */
 
 namespace Dev4Press\v57\Core\Options;
 
+use Dev4Press\v57\Core\Features\Load;
 use Dev4Press\v57\Core\Options\Element as EL;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -47,11 +23,11 @@ abstract class Features {
 
 	abstract public static function instance( $feature );
 
-	public function get() : array {
+	public function get(): array {
 		return $this->settings[ $this->feature ];
 	}
 
-	public function settings() : array {
+	public function settings(): array {
 		$list = array();
 
 		foreach ( $this->settings[ $this->feature ] as $data ) {
@@ -67,11 +43,11 @@ abstract class Features {
 		return $list;
 	}
 
-	public function is_hidden() : bool {
+	public function is_hidden(): bool {
 		return $this->core()->is_hidden( $this->feature );
 	}
 
-	public function is_always_on() : bool {
+	public function is_always_on(): bool {
 		if ( $this->core()->network_mode() && ! is_network_admin() ) {
 			return false;
 		}
@@ -79,7 +55,7 @@ abstract class Features {
 		return $this->core()->is_always_on( $this->feature );
 	}
 
-	public function is_enabled() : bool {
+	public function is_enabled(): bool {
 		if ( $this->core()->network_mode() && ! is_network_admin() ) {
 			return $this->core()->is_enabled_on_blog( $this->feature );
 		}
@@ -87,7 +63,7 @@ abstract class Features {
 		return $this->core()->is_enabled( $this->feature );
 	}
 
-	protected function settings_hidden() : array {
+	protected function settings_hidden(): array {
 		return array(
 			$this->feature . '_activation' => array(
 				'name'     => __( 'Feature Status', 'd4plib' ),
@@ -105,7 +81,7 @@ abstract class Features {
 		);
 	}
 
-	protected function settings_always_on() : array {
+	protected function settings_always_on(): array {
 		return array(
 			$this->feature . '_activation' => array(
 				'name'     => __( 'Feature Status', 'd4plib' ),
@@ -123,7 +99,7 @@ abstract class Features {
 		);
 	}
 
-	protected function settings_control() : array {
+	protected function settings_control(): array {
 		if ( $this->core()->network_mode() && ! is_network_admin() ) {
 			$network = $this->core()->is_enabled( $this->feature );
 			$badge   = '<div class="d4p-feature-status-badge ' . ( $network ? '__is-active' : '__is-inactive' ) . '"><i class="d4p-icon d4p-ui-' . ( $network ? 'check-square' : 'close-square' ) . ' d4p-icon-fw d4p-icon-lg"></i> ' . ( $network ? __( 'Active', 'd4plib' ) : __( 'Inactive', 'd4plib' ) );
@@ -165,6 +141,6 @@ abstract class Features {
 
 	abstract protected function init();
 
-	/** @return \Dev4Press\v57\Core\Features\Load */
+	/** @return Load */
 	abstract public function core();
 }
