@@ -2,23 +2,50 @@
 
 namespace Dev4Press\v57\Core\Jobs;
 
+use Closure;
+use Dev4Press\v57\Core\Jobs\Execution\Recovery;
 use Dev4Press\v57\Core\Jobs\Storage\OptionStore;
+use InvalidArgumentException;
 
-/** Registry and capability-checked API for site-scoped jobs. */
+/**
+ * Registers job definitions and provides the public API for starting, inspecting, and managing site-owned runs.
+ *
+ * This service checks the caller's WordPress capabilities for each operation. It delegates changes and
+ * consistent reads to OptionStore.
+ */
 final class Jobs {
+	/**
+	 * Definitions registered in this PHP request, indexed by their exact keys.
+	 *
+	 * @var array<string, Definition>
+	 */
 	private array $definitions = array();
 
+	/**
+	 * Keep registry construction within i().
+	 */
 	private function __construct() {
 	}
 
-	public static function i() : self {
+	/**
+	 * Return the request-local registry and API service.
+	 *
+	 * @return self The shared Jobs instance.
+	 */
+	public static function i(): self {
 		static $instance;
 
 		return $instance ??= new self();
 	}
 
-	/** Register one definition instance for an exact, namespaced key. */
-	public function register( Definition $job ) : void {
+	/**
+	 * Associate an exact job key with a definition for the current request.
+	 *
+	 * @param Definition $job The definition to register. Re-registering the same instance is allowed.
+	 *
+	 * @throws JobError If the key is invalid or belongs to another definition.
+	 */
+	public function register( Definition $job ): void {
 		$key = $job->key();
 		if ( ! RunRef::valid_key( $key ) ) {
 			throw new JobError( 'invalid_key', 'The job key is invalid.' );
@@ -28,71 +55,146 @@ final class Jobs {
 		}
 
 		$this->definitions[ $key ] = $job;
+		Recovery::i()->ensure_scheduled();
 	}
 
-	/** Create a queued run on the current site, or return the active run. */
-	public function start( string $key, array $args = array() ) : StartResult {
-		$site = get_current_blog_id();
+	/**
+	 * List the job keys registered for recovery in this request.
+	 *
+	 * @return list<string> Exact registered job keys.
+	 * @internal
+	 */
+	public function registered_keys(): array {
+		return array_keys( $this->definitions );
+	}
+
+	/**
+	 * Start a queued run on the current site, or return the active run for this job.
+	 *
+	 * @param string $key A registered job key.
+	 * @param array<string, mixed> $args Requested arguments to normalize before storage.
+	 *
+	 * @return StartResult The run reference, its effective arguments, and whether it was created.
+	 * @throws JobError If the key is unknown, management access is denied, or storage fails.
+	 */
+	public function start( string $key, array $args = array() ): StartResult {
+		$site       = get_current_blog_id();
 		$definition = $this->definition( $key );
 		$this->authorize( $definition, $site, true );
 
-		return OptionStore::i()->start_or_get( $site, $key, $definition->normalize_args( $args ), $definition->policy(), $definition->schema() );
+		$result = OptionStore::i()->start_or_get( $site, $key, $definition->normalize_args( $args ), $definition->policy(), $definition->schema() );
+		if ( $result->created ) {
+			Recovery::i()->dispatch( $result->run );
+		}
+
+		return $result;
 	}
 
-	/** Read the active run or the newest retained run on the current site. */
-	public function current( string $key ) : ?RunStatus {
+	/**
+	 * Find the active run or the most recent retained terminal run on the current site.
+	 *
+	 * @param string $key A registered job key.
+	 *
+	 * @return RunStatus|null The run snapshot, or null if there is no visible run.
+	 * @throws JobError If the key is unknown, viewing access is denied, or storage fails.
+	 */
+	public function current( string $key ): ?RunStatus {
 		$site = get_current_blog_id();
 		$this->authorize( $this->definition( $key ), $site );
 
 		return OptionStore::i()->current( $site, $key );
 	}
 
-	/** Read the identified run, including retained terminal runs. */
-	public function status( RunRef $run ) : RunStatus {
+	/**
+	 * Read the committed status of an active or retained terminal run.
+	 *
+	 * @param RunRef $run The exact run reference, including its owning site.
+	 *
+	 * @return RunStatus The current snapshot of that run.
+	 * @throws JobError If the run is unavailable, viewing access is denied, or storage fails.
+	 */
+	public function status( RunRef $run ): RunStatus {
 		$this->authorize( $this->definition( $run->key ), $run->site );
 
 		return OptionStore::i()->status( $run );
 	}
 
-	/** Request interruption or return a terminal outcome already committed. */
-	public function cancel( RunRef $run ) : RunStatus {
+	/**
+	 * Cancel waiting work immediately or record a cancellation request for an active slice.
+	 *
+	 * @param RunRef $run The exact run reference.
+	 *
+	 * @return RunStatus The resulting state, including any already committed terminal outcome.
+	 * @throws JobError If the run is unavailable, management access is denied, or storage fails.
+	 */
+	public function cancel( RunRef $run ): RunStatus {
 		$this->authorize( $this->definition( $run->key ), $run->site, true );
 
 		return OptionStore::i()->request_cancel( $run );
 	}
 
-	/** Clear a terminal run without affecting any other run. */
-	public function clear( RunRef $run ) : void {
+	/**
+	 * Retire a terminal run and start bounded cleanup of its stored pages.
+	 *
+	 * @param RunRef $run The terminal run to clear.
+	 *
+	 * @throws JobError If the run is active or unavailable, management access is denied, or storage fails.
+	 */
+	public function clear( RunRef $run ): void {
 		$this->authorize( $this->definition( $run->key ), $run->site, true );
 		OptionStore::i()->clear_terminal( $run );
 	}
 
-	/** Read committed activity and derive actions for the current user. */
-	public function report( RunRef $run, int $after = 0 ) : Report {
-		$panel = $this->authorize( $this->definition( $run->key ), $run->site );
-		$report = OptionStore::i()->read_report( $run, $after );
+	/**
+	 * Read a consistent status and activity page and expose the configured metrics and allowed actions.
+	 *
+	 * @param RunRef $run The run to report on.
+	 * @param int $after Last event sequence already seen. Use zero for the first read.
+	 *
+	 * @return Report The caller's view of the run and its activity cursor.
+	 * @throws InvalidArgumentException If the activity cursor is negative.
+	 * @throws JobError If the run is unavailable, viewing access is denied, or storage fails.
+	 */
+	public function report( RunRef $run, int $after = 0 ): Report {
+		$panel   = $this->authorize( $this->definition( $run->key ), $run->site );
+		$report  = OptionStore::i()->read_report( $run, $after );
 		$actions = $this->can( $run->site, $panel->manage_capability ) ? $report->actions : array();
 
 		$metrics = array();
 		foreach ( $panel->metrics as $field => $formatter ) {
 			if ( array_key_exists( $field, $report->metrics ) ) {
-				$value = $report->metrics[ $field ];
-				$metrics[ $field ] = $formatter instanceof \Closure ? $formatter( $value ) : $value;
+				$value             = $report->metrics[ $field ];
+				$metrics[ $field ] = $formatter instanceof Closure ? $formatter( $value ) : $value;
 			}
 		}
 
 		return new Report( $report->status, $actions, $metrics, $report->events, $report->next, $report->more, $report->truncated );
 	}
 
-	/** Read a result page, including acknowledged findings in partial runs. */
-	public function results( RunRef $run, ResultQuery $query ) : ResultPage {
+	/**
+	 * Read one page of committed findings, including partial results from an unfinished run.
+	 *
+	 * @param RunRef $run The run whose results should be read.
+	 * @param ResultQuery $query Collection and zero-based page number.
+	 *
+	 * @return ResultPage The page and collection bounds at the time of the read.
+	 * @throws JobError If the run is unavailable, viewing access is denied, or storage fails.
+	 */
+	public function results( RunRef $run, ResultQuery $query ): ResultPage {
 		$this->authorize( $this->definition( $run->key ), $run->site );
 
 		return OptionStore::i()->read_results( $run, $query );
 	}
 
-	/** Resolve a registered definition for the engine. */
-	public function definition( string $key ) : Definition {
+	/**
+	 * Resolve the registered definition by exact key for engine integration.
+	 *
+	 * @param string $key The key supplied by the caller.
+	 *
+	 * @return Definition The request-local definition.
+	 * @throws JobError If the key is invalid or unregistered.
+	 */
+	public function definition( string $key ): Definition {
 		if ( ! RunRef::valid_key( $key ) ) {
 			throw new JobError( 'invalid_key', 'The job key is invalid.' );
 		}
@@ -100,11 +202,21 @@ final class Jobs {
 		return $this->definitions[ $key ] ?? throw new JobError( 'unknown_job', 'The job is not registered.' );
 	}
 
-	private function authorize( Definition $definition, int $site, bool $manage = false ) : PanelSpec {
+	/**
+	 * Check the requested capability on the owning site before accessing the run.
+	 *
+	 * @param Definition $definition The definition supplying the capabilities.
+	 * @param int $site WordPress site ID.
+	 * @param bool $manage Whether the operation requires management access.
+	 *
+	 * @return PanelSpec The job's panel configuration after authorization succeeds.
+	 * @throws JobError If the site is unavailable or the capability check fails.
+	 */
+	private function authorize( Definition $definition, int $site, bool $manage = false ): PanelSpec {
 		if ( $site !== get_current_blog_id() && ( ! is_multisite() || ! get_site( $site ) ) ) {
 			throw new JobError( 'site_unavailable', 'The job site is unavailable.' );
 		}
-		$panel = $definition->panel();
+		$panel      = $definition->panel();
 		$capability = $manage ? $panel->manage_capability : $panel->view_capability;
 		if ( ! $this->can( $site, $capability ) ) {
 			throw new JobError( 'forbidden', 'You do not have permission to access this job.' );
@@ -113,7 +225,15 @@ final class Jobs {
 		return $panel;
 	}
 
-	private function can( int $site, string $capability ) : bool {
+	/**
+	 * Check the current user's capability in the specified site's context.
+	 *
+	 * @param int $site Site on which to check the capability.
+	 * @param string $capability WordPress capability name.
+	 *
+	 * @return bool Whether the user has the capability.
+	 */
+	private function can( int $site, string $capability ): bool {
 		if ( $site === get_current_blog_id() ) {
 			return current_user_can( $capability );
 		}

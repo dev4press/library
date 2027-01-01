@@ -89,8 +89,25 @@ The default retention is the three most recent terminal runs per job, any active
 if it falls outside the terminal window. Retirement and manual
 clear unlink the exact run and leave a durable purge marker. Each purge deletes up to 32 pages and removes the header
 and marker when complete. `OptionStore::collect_retired()` is the bounded entry point for future recovery ticks.
-The current milestone persists queued delivery intent. Worker execution, dispatch, and periodic collection begin in
-milestone 2.
+Worker execution, dispatch, periodic collection, and optional terminal notifications are described in the
+[operations guide](operations.md).
+
+## Worker and delivery
+
+`Jobs::start()` dispatches a new run after its slot and delivery intent commit. The captured policy selects Cron by
+default, or Ajax for due continuations when `delivery` is `ajax`. Future continuations use Cron. Older runs without
+a transport setting use Cron. The Ajax credential binds the protocol, site, job key, run UUID, generation, due
+time, and expiry to the configured WordPress authentication salt. A signed request still needs to claim the run.
+
+The worker constructs the per-slice budget after the permitted PHP memory raise. Processing definitions can
+use `WorkContext::$batch_size` and `$max_units` to bound reads and processing, and call `should_yield()` before starting
+each unit. `yield_reason()` supplies the current reason for a zero-progress advance. The store independently fences
+cancellation and lease expiry when committing. An unexpected exception from a definition becomes a failed run with
+a public-safe error code.
+
+The optional completion outbox uses due-ordered option names under `d4p_jobs_v57_1_notify_`. Its rows hold terminal
+snapshots so a retired report does not lose a required notification. The recovery callback acquires a separate
+notification lease before invoking listeners and records failures independently of the run's terminal state.
 
 Run the acceptance script on a local WordPress test site with WP-CLI and an administrator. Pass the absolute WP-CLI
 PHAR path and, on a disposable multisite installation, an optional second test site's ID. The multisite variant flushes

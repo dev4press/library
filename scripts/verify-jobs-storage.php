@@ -5,6 +5,7 @@
  */
 
 use Dev4Press\v57\Core\Jobs\Definition;
+use Dev4Press\v57\Core\Jobs\Execution\Recovery;
 use Dev4Press\v57\Core\Jobs\JobError;
 use Dev4Press\v57\Core\Jobs\Jobs;
 use Dev4Press\v57\Core\Jobs\PanelSpec;
@@ -60,6 +61,7 @@ $key = $prefix . '-main';
 $other = $prefix . '-other';
 $fixtures = array( $site => array( $key, $other ) );
 $second = (int) ( $args[1] ?? 0 );
+$previous_recovery = wp_next_scheduled( Recovery::HOOK );
 $cli = $args[0] ?? '';
 $url = get_site_url();
 $race = static function ( string $operation, string $key, string $id = '-' ) use ( $cli, $url ) : array {
@@ -190,6 +192,9 @@ try {
 	echo 'Object cache: ' . ( wp_using_ext_object_cache() ? 'persistent drop-in' : 'default WordPress cache' ) . "\n";
 } finally {
 	global $wpdb;
+	if ( ! $previous_recovery ) {
+		wp_clear_scheduled_hook( Recovery::HOOK );
+	}
 	foreach ( $fixtures as $fixture_site => $keys ) {
 		if ( $fixture_site !== $site ) {
 			switch_to_blog( $fixture_site );
