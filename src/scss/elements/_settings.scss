@@ -3,7 +3,8 @@
 
 .d4p-settings-section {
     h4 {
-        padding: .75em .75em .75em 1.5em;
+        padding-block: .75em;
+        padding-inline: 1.5em .75em;
         border-bottom: 1px solid #DDD;
         border-top: 1px solid #DDD;
         background-color: #EEE;
@@ -36,7 +37,7 @@
                 > th,
                 > td {
                     border-bottom: 1px solid var(--d4p-color-main-border);
-                    text-align: left;
+                    text-align: start;
                     vertical-align: top;
                     line-height: 1.8;
                 }
@@ -53,7 +54,8 @@
                 }
 
                 > td {
-                    padding: 1.5em 1.5em 1.5em 0;
+                    padding-block: 1.5em;
+                    padding-inline: 0 1.5em;
                 }
 
                 &.d4p-switch-option-is-hidden {
@@ -90,10 +92,14 @@
         .d4p-setting-wrapper {
             position: relative;
 
+            .d4p-check-uncheck .d4p-check-all {
+                margin-inline-end: 10px;
+            }
+
             .d4p-field-clear-button {
                 position: absolute;
                 top: .2em;
-                right: .2em;
+                inset-inline-end: .2em;
                 line-height: 1;
                 font-size: 1.2em;
                 cursor: default;

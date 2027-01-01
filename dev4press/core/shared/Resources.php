@@ -128,10 +128,6 @@ class Resources {
 				'ext'  => 'css',
 				'int'  => array( 'admin' ),
 			),
-			'rtl'        => array(
-				'file' => 'rtl.min',
-				'ext'  => 'css',
-			),
 		),
 	);
 

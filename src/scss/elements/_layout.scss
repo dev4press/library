@@ -6,12 +6,22 @@
     box-sizing: border-box;
 }
 
+:where([dir="rtl"]) .d4p-panel-break h1 {
+    padding-block: 5px;
+    padding-inline: 15px 30px;
+
+    i {
+        margin-inline-end: 7px;
+    }
+}
+
 .d4p-wrap {
-    margin: 0 1em 0 0;
+    margin-block: 0;
+    margin-inline: 0 1em;
     font-size: #{$layout-font-size};
 
     @media screen and (max-width: 768px) {
-        margin-left: calc(1em - 10px);
+        margin-inline-start: calc(1em - 10px);
     }
 
     > .notice {
@@ -19,15 +29,15 @@
     }
 
     .d4p-notice-info {
-        border-left: 4px solid var(--d4p-color-layout-accent);
+        border-inline-start: 4px solid var(--d4p-color-layout-accent);
         background: var(--d4p-color-main-background);
         padding: 12px;
         margin: 40px 0 0 0;
 
         blockquote {
-            border-left: 2px solid var(--d4p-color-layout-border);
+            border-inline-start: 2px solid var(--d4p-color-layout-border);
             margin: 15px 0;
-            padding-left: 5px;
+            padding-inline-start: 5px;
             font-style: italic;
         }
     }
@@ -120,7 +130,7 @@
                             padding: 5px 0;
                             position: absolute;
                             top: 40px;
-                            left: 0;
+                            inset-inline-start: 0;
                             width: 250px;
                             z-index: 10000;
                             max-height: 372px;
@@ -145,13 +155,13 @@
                                 padding: 0 10px;
 
                                 .d4p-features-mark {
-                                    float: right;
+                                    float: inline-end;
                                 }
 
                                 .d4p-nav-badge {
                                     background: var(--d4p-color-layout-accent);
                                     color: #fff;
-                                    float: right;
+                                    float: inline-end;
                                     border-radius: var(--d4p-layout-badge-border-radius);
                                     display: block;
                                     padding: 3px 5px;
@@ -200,7 +210,7 @@
                                 }
 
                                 .d4p-features-mark {
-                                    float: right;
+                                    float: inline-end;
                                 }
                             }
                         }
@@ -280,13 +290,15 @@
             display: flex;
 
             .d4p-sidebar {
-                padding: 1.5em 1.5em 1.5em 0;
+                padding-block: 1.5em;
+                padding-inline: 0 1.5em;
                 flex: 1 0 270px;
             }
 
             .d4p-content {
-                border-left: 1px solid var(--d4p-color-layout-border);
-                padding: 1.5em 0 1.5em 1.5em;
+                border-inline-start: 1px solid var(--d4p-color-layout-border);
+                padding-block: 1.5em;
+                padding-inline: 1.5em 0;
                 flex: 1 1 100%;
                 gap: 1.5em;
             }
@@ -303,7 +315,7 @@
                     border-top: 1px solid var(--d4p-color-layout-border);
                     margin: 2em 0 0;
                     padding: 2em 0;
-                    border-left: 0;
+                    border-inline-start: 0;
                 }
             }
         }
@@ -312,7 +324,8 @@
     &.d4p-with-cards {
         .d4p-content-wrapper {
             .d4p-content {
-                padding: .5em 0 1.5em .5em;
+                padding-block: .5em 1.5em;
+                padding-inline: .5em 0;
 
                 @media screen and (max-width: 640px) {
                     padding: 1em 0 1em;
@@ -334,7 +347,7 @@
     .d4p-sidebar {
         .d4p-return-to-top {
             border-top: 1px dotted #{$color-main-border};
-            text-align: right;
+            text-align: end;
             margin: 1em 0 0;
             padding: .5em 0 0;
             text-transform: lowercase;
@@ -377,7 +390,7 @@
 
                 i {
                     font-size: 1.1em;
-                    margin-right: .2em;
+                    margin-inline-end: .2em;
                 }
             }
 
@@ -476,7 +489,7 @@
                 position: absolute;
                 padding: 0;
                 margin: 0;
-                right: 12px;
+                inset-inline-end: 12px;
                 bottom: 12px;
                 color: #111;
                 cursor: pointer;

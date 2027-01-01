@@ -15,7 +15,7 @@
             }
 
             ul.children {
-                margin-left: 12px;
+                margin-inline-start: 12px;
             }
         }
     }
@@ -30,7 +30,7 @@
             text-decoration: none;
 
             &.d4p-check-all {
-                margin-right: 10px;
+                margin-inline-end: 10px;
             }
 
             i {

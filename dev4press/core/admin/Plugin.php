@@ -383,10 +383,6 @@ abstract class Plugin {
 				     ->css( 'options' );
 			}
 
-			if ( $this->e()->is_rtl() ) {
-				$this->e()->css( 'rtl' );
-			}
-
 			$this->extra_enqueue_scripts_plugin();
 
 			do_action( $this->h( 'enqueue_scripts' ), $this->panel );

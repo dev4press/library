@@ -20,7 +20,7 @@
         background: #{$color-header-background};
         color: #{$color-header-text};
         border-bottom: 1px solid #{$color-main-border};
-        text-align: left;
+        text-align: start;
         padding: .75em 1em;
         line-height: 1.4;
         font-size: 1.4em;
@@ -29,7 +29,7 @@
         border-radius: var(--d4p-layout-main-border-radius) var(--d4p-layout-main-border-radius) 0 0;
 
         i {
-            float: right;
+            float: inline-end;
             cursor: pointer;
         }
 
@@ -38,7 +38,7 @@
         }
 
         .d4p-kb-group {
-            float: right;
+            float: inline-end;
             background: #C00;
             color: #FFF;
             padding: 2px 8px;
@@ -59,7 +59,7 @@
                 vertical-align: top;
                 cursor: pointer;
                 font-size: 1.4em;
-                margin: 0 .5em 0 0;
+                margin-inline-end: .5em;
 
                 i.d4p-ui-toggle-on {
                     color: green;
@@ -93,7 +93,7 @@
     }
 
     .d4p-group-inner {
-        text-align: left;
+        text-align: start;
         font-size: 15px;
         line-height: 1.7;
 
@@ -119,7 +119,7 @@
 
             &.d4p-with-bullets {
                 list-style: outside disc;
-                margin-left: 20px;
+                margin-inline-start: 20px;
 
                 li {
                     list-style: inherit;
@@ -131,7 +131,7 @@
             border-top: 1px solid #DDD;
             background: #F8F8F8;
             padding: 1em;
-            text-align: left;
+            text-align: start;
             width: 100%;
             border-radius: 0 0 var(--d4p-layout-main-border-radius) var(--d4p-layout-main-border-radius);
         }
@@ -155,13 +155,20 @@
         .d4p-card-badge {
             border-radius: var(--d4p-layout-badge-border-radius);
             color: #FFF;
-            padding: 1px 10px 3px 8px;
+            padding-block: 1px 3px;
+            padding-inline: 8px 10px;
             line-height: 1.5;
 
             .d4p-icon {
                 font-size: 90%;
                 vertical-align: top;
-                margin: 6px 6px 0 0;
+                margin-block-start: 6px;
+                margin-inline-end: 6px;
+            }
+
+            &.d4p-badge-right {
+                float: inline-end;
+                margin-inline-start: 5px;
             }
 
             &.d4p-badge-green,

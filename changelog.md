@@ -2,6 +2,11 @@
 
 ## Changelog
 
+### Version 5.7 - 2026.12.29
+
+* **new**: removed the dedicated `rtl` stylesheet
+* **edit**: updated various dependencies
+
 ### Version 5.6.6 - 2026.12.29
 
 * **edit**: updated various dependencies
