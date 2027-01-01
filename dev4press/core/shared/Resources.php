@@ -157,7 +157,7 @@ class Resources {
 			'cookies'    => array(
 				'lib'  => true,
 				'path' => 'js-cookie/',
-				'file' => 'cookies.min',
+				'file' => 'js.cookie.min',
 				'ver'  => '3.0.8',
 				'ext'  => 'js',
 			),
